@@ -95,3 +95,7 @@ backend/.env and backend/data are listed in .gitignore because they hold your pa
 Open /admin.html and sign in. **Sarees**: add, edit or delete sarees, photographs, price, stock, fabric, length, blouse piece and care. **Store details**: store name, announcement, contact details, home page, shop page, Our Story text and photograph, delivery text, colours and collections. **Orders & enquiries**: customer requests.
 
 Store details are saved in backend/data/settings.json and take priority over public/store.config.json, which now only supplies the starting values. Include backend/data and public/images/uploads in your backups.
+
+## WhatsApp ordering
+
+Save your WhatsApp number in the owner panel under Store details → Contact details. "Order on WhatsApp" then appears in the bag and at checkout, and an enquiry button on each saree. It opens WhatsApp with the sarees, quantities and subtotal filled in; the customer presses send. These orders arrive in WhatsApp only: they are not saved in the owner panel, no stock is reserved and no payment is taken. Leave the number blank to hide the buttons. It also works in the GitHub Pages trial after `npm run sync:trial`.

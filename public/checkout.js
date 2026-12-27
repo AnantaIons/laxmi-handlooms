@@ -18,6 +18,7 @@
     }
     const totalLine = document.createElement('p'); totalLine.className = 'detail-price';
     totalLine.textContent = 'Items subtotal: ' + A.money(total); summary.append(totalLine);
+    A.setWhatsApp($('#whatsapp-order'), A.orderMessage(selection));
     button.disabled = busy || !selection.length;
     status.textContent = selection.length ? (message || '') : 'Your bag is empty. Add a saree before requesting an order.';
   }
@@ -36,7 +37,7 @@
     }
   }
   account = await A.request('/api/customer/me');
-  if (A.preview) $('#checkout-account').textContent = 'Trial preview: order requests are switched off, so please do not enter your details.';
+  if (A.preview) $('#checkout-account').textContent = A.hasWhatsApp ? 'Trial preview: this form is switched off. Please use the WhatsApp button to order.' : 'Trial preview: order requests are switched off, so please do not enter your details.';
   else identityUI();
   window.addEventListener('storage', event => {
     if ((event.key === 'saree-cart' || event.key === null) && !busy && !completed) render('Your bag changed in another tab. Please review your selection.');
@@ -59,7 +60,7 @@
         method: 'POST', headers: account.csrf ? { 'X-CSRF-Token': account.csrf } : {},
         body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), items: submitted })
       });
-      completed = true;
+      completed = true; $('#whatsapp-order').hidden = true;
       status.textContent = `Reference ${data.id}. ${data.message}`;
       // Preserve edits made in another tab while this request was in flight.
       if (same(submitted, snapshot())) { try { A.writeBag([]); } catch {} }

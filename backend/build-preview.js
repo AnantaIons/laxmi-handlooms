@@ -17,7 +17,6 @@ async function build(){
  const about=config.content.aboutImage;Object.assign(about,await variants(about.src));about.src=about.sizes.at(-1).src;about.sizes.forEach(size=>files.add(size.src));
  config.deployment={mode:'static',apiBaseUrl:'',assetBaseUrl:''};
  config.navigation=config.navigation.filter(item=>item.href!=='account.html');
- config.brand.announcement='Trial preview · Orders and enquiries are switched off';
  config.contact.hours='';
  if(config.brand.favicon)assets.push(config.brand.favicon);
  for(const name of pages){

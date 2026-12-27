@@ -32,6 +32,16 @@ window.AtelierReady = (async () => {
  });
  document.querySelector('meta[name="description"]').content=config.brand.description;
  if(config.brand.favicon)document.querySelector('link[rel="icon"]').href=photo(config.brand.favicon);
+ // WhatsApp needs the country code. A plain ten-digit number is treated as Indian.
+ let whatsappNumber=(config.contact.whatsapp||'').replace(/\D/g,'').replace(/^0+/,'');
+ if(whatsappNumber.length===10)whatsappNumber='91'+whatsappNumber;
+ function setWhatsApp(node,message){node.hidden=!whatsappNumber||!message;if(!node.hidden)node.href=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;}
+ function orderMessage(bag){
+  if(!bag.length)return '';
+  let total=0;const lines=bag.map((item,i)=>{const p=products.find(p=>p.id===item.id);total+=p.price*item.quantity;return `${i+1}. ${p.name} (${p.id}) × ${item.quantity} — ${money(p.price*item.quantity)}`;});
+  return `Hello ${config.brand.name}, I would like to order:\n\n${lines.join('\n')}\n\nItems subtotal: ${money(total)}\n\nPlease confirm availability, delivery and payment.`;
+ }
+ if(preview)document.querySelector('.announcement').textContent=whatsappNumber?'Trial preview · Order with us on WhatsApp':'Trial preview · Orders and enquiries are switched off';
  const page=document.body.dataset.page;
  const pageNames={home:'Home',products:'Shop Sarees',product:'Saree Details',cart:'Your Bag',checkout:'Order Request',about:'Our Story',contact:'Contact',admin:'Owner Panel',account:'My Account'};
  document.title=`${pageNames[page]||'Store'} | ${config.brand.name}`;
@@ -121,6 +131,7 @@ window.AtelierReady = (async () => {
   else{
    document.title=`${p.name} | ${config.brand.name}`;
    $('#product-name').textContent=p.name;$('#product-category').textContent=p.category;$('#product-description').textContent=p.description;$('#product-about').textContent=p.description;$('#product-price').textContent=money(p.price);$('#product-stock').textContent=p.stock>0?`${p.stock} available`:'Currently unavailable';
+   setWhatsApp($('#whatsapp-product'),`Hello ${config.brand.name}, I would like to know more about ${p.name} (${p.id}), ${money(p.price)}.`);
    $('#enquiry-link').href='contact.html?product='+encodeURIComponent(p.name);$('#product-quantity').max=Math.min(p.stock,99);$('#add-to-bag').disabled=p.stock<1;
    const specs=[['Fabric','fabric'],['Length','length'],['Blouse piece','blouse'],['Care','care']].filter(([,key])=>p.details?.[key]);
    $('#product-specs').replaceChildren(...(specs.length?specs.map(([label,key])=>{const line=document.createElement('p'),name=document.createElement('strong');name.textContent=label+': ';line.className='multiline';line.append(name,p.details[key]);return line;}):[Object.assign(document.createElement('p'),{className:'multiline',textContent:config.content.careText||''})]));
@@ -154,6 +165,7 @@ window.AtelierReady = (async () => {
    row.querySelector('.remove-button').addEventListener('click',()=>{try{writeBag(readBag().filter(i=>i.id!==p.id));renderBag();}catch{toast('Your bag changes could not be saved.');}});container.append(row);
   });
   $('#bag-status').textContent=bag.length?'Your bag is saved in this browser. Quantities are checked against the current catalogue.':'Your bag is waiting for something lovely. Explore the collection to add a saree.';
+  setWhatsApp($('#whatsapp-order'),orderMessage(bag));$('#request-order').hidden=preview&&!!whatsappNumber;
   $('#bag-summary').hidden=!bag.length;$('#bag-total').textContent=money(total);updateCount();
  }
  if(page==='cart'){renderBag();$('#empty-bag').addEventListener('click',()=>{try{writeBag([]);renderBag();}catch{toast('Your bag could not be cleared.');}});}
@@ -161,12 +173,12 @@ window.AtelierReady = (async () => {
   const container=$('#contact-details'),c=config.contact;
   if(c.email){const a=document.createElement('a');a.href='mailto:'+c.email;a.textContent=c.email;container.append(a);}
   if(c.phone){const a=document.createElement('a');a.href='tel:'+c.phone.replace(/[^+\d]/g,'');a.textContent=c.phone;container.append(a);}
-  if(c.whatsapp){const a=document.createElement('a');a.href='https://wa.me/'+c.whatsapp.replace(/\D/g,'');a.textContent='Chat on WhatsApp ↗';a.rel='noopener';a.target='_blank';container.append(a);}
+  if(c.whatsapp){const a=document.createElement('a');a.href='https://wa.me/'+whatsappNumber;a.textContent='Chat on WhatsApp ↗';a.rel='noopener';a.target='_blank';container.append(a);}
   [c.address,c.hours].filter(Boolean).forEach(value=>{const span=document.createElement('span');span.textContent=value;container.append(span);});
   const product=new URLSearchParams(location.search).get('product');if(product)$('#message').value=`I would like to know more about ${product.slice(0,100)}.\n`;
   $('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button'),status=$('#form-status');button.disabled=true;status.textContent='Sending your enquiry…';try{const data=await request('/api/enquiries',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(form)))});status.textContent=data.message;form.reset();}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
  }
- const api={config,preview,products,money,request,photo,imageAttrs,setImage,esc,readBag,writeBag,toast,async refreshProducts(){products=(await request('/api/products')).products;api.products=products;return products;}};
- if(page==='contact'){if(preview)$('#form-status').textContent='Trial preview: enquiries are switched off.';else window.readyForm($('#contact-form'));}
+ const api={config,preview,setWhatsApp,orderMessage,hasWhatsApp:!!whatsappNumber,products,money,request,photo,imageAttrs,setImage,esc,readBag,writeBag,toast,async refreshProducts(){products=(await request('/api/products')).products;api.products=products;return products;}};
+ if(page==='contact'){if(preview)$('#form-status').textContent=whatsappNumber?'Trial preview: this form is switched off. Please message us on WhatsApp.':'Trial preview: enquiries are switched off.';else window.readyForm($('#contact-form'));}
  window.Atelier=api;return api;
 })().catch(error=>{const node=document.querySelector('#app-status');if(node)node.textContent=error.message||'Could not load the store. Check that the backend is running.';throw error;});
