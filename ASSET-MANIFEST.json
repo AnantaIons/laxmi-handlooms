@@ -1,0 +1,452 @@
+[
+  {
+    "product": "chanderi-1",
+    "view": "front",
+    "file": "images/chanderi-1/front.png",
+    "sha256": "ef794e5f29d36d77944759f79adfe37a2cdbf6e1092f0c55ae78787ef51c00dd"
+  },
+  {
+    "product": "chanderi-1",
+    "view": "back",
+    "file": "images/chanderi-1/back.png",
+    "sha256": "9dc57962b7052f0d001bc17fffe38575cf3334466879d1afc62c15cd660e230e"
+  },
+  {
+    "product": "chanderi-1",
+    "view": "detail",
+    "file": "images/chanderi-1/detail.png",
+    "sha256": "de882e2ade0dce19fcd56f79ac70d19bd4633240332ba067d12f7d22fd19485b"
+  },
+  {
+    "product": "chanderi-2",
+    "view": "front",
+    "file": "images/chanderi-2/front.png",
+    "sha256": "7c9b5ed6041a55c4e701c74e93265110ee05ab8c3afea96f3de43e0811bc53e9"
+  },
+  {
+    "product": "chanderi-2",
+    "view": "back",
+    "file": "images/chanderi-2/back.png",
+    "sha256": "fd203f956f1db264421f08a239e506bf31618d08226c658ad1861a86b1015594"
+  },
+  {
+    "product": "chanderi-2",
+    "view": "detail",
+    "file": "images/chanderi-2/detail.png",
+    "sha256": "d85bc4aaafbde1203caaf5a1b30d8099fb59fb4f18edc7d703241b4539da135c"
+  },
+  {
+    "product": "chanderi-3",
+    "view": "front",
+    "file": "images/chanderi-3/front.png",
+    "sha256": "64269ac8fb85adbcfe69ab15a4d466ccf004a43bfdeca243d79649492a980330"
+  },
+  {
+    "product": "chanderi-3",
+    "view": "back",
+    "file": "images/chanderi-3/back.png",
+    "sha256": "6a4c1c294802ae09bacc3b1bf15225c9e9ef729348e3345261d643b90e383750"
+  },
+  {
+    "product": "chanderi-3",
+    "view": "detail",
+    "file": "images/chanderi-3/detail.png",
+    "sha256": "f624e4bc286a1918cd71a29c7a9f0bc26900a75ad2dd7cc3176d151b61bbc07d"
+  },
+  {
+    "product": "chanderi-4",
+    "view": "front",
+    "file": "images/chanderi-4/front.png",
+    "sha256": "1192b08a09718e3a317be38d5766b53829ed8c825f8ef54cc23d4d662d20f3a6"
+  },
+  {
+    "product": "chanderi-4",
+    "view": "back",
+    "file": "images/chanderi-4/back.png",
+    "sha256": "84af547598ae66188926f75b7af2b8b9da80fce5bdd0f4c0edcd816ae47c6755"
+  },
+  {
+    "product": "chanderi-4",
+    "view": "detail",
+    "file": "images/chanderi-4/detail.png",
+    "sha256": "044195cbf87c6b7f3320a26f9a9731df8769e232aa5a7644776dda6f826b6962"
+  },
+  {
+    "product": "chanderi-5",
+    "view": "front",
+    "file": "images/chanderi-5/front.png",
+    "sha256": "66c6b0c9b012b885a6f120644244f69382187b19451a509916def0605497e556"
+  },
+  {
+    "product": "chanderi-5",
+    "view": "back",
+    "file": "images/chanderi-5/back.png",
+    "sha256": "3ec97536fe692b2e0c1d2fe2e85f861ac969e657b8fb53bc8bcf3ff7e506295f"
+  },
+  {
+    "product": "chanderi-5",
+    "view": "detail",
+    "file": "images/chanderi-5/detail.png",
+    "sha256": "723193f2132a41045fc82f567d3739e3b26daf0283b8d2e8072e669d2f1dab46"
+  },
+  {
+    "product": "linen-1",
+    "view": "front",
+    "file": "images/linen-1/front.png",
+    "sha256": "38572e74eb274c2d778c0410402d15050acce245afd3b95d917695ccff79a88a"
+  },
+  {
+    "product": "linen-1",
+    "view": "back",
+    "file": "images/linen-1/back.png",
+    "sha256": "f786c966cfeae33a45f326e4e1f2417a393eac96508d9b9d78d2a60e5bab806b"
+  },
+  {
+    "product": "linen-1",
+    "view": "detail",
+    "file": "images/linen-1/detail.png",
+    "sha256": "9e44bd49a0d5121bdb311626631777420861f742840f776adf1f5c183a536409"
+  },
+  {
+    "product": "linen-2",
+    "view": "front",
+    "file": "images/linen-2/front.png",
+    "sha256": "6dda94c4786d5ae1e9ff253e59f6a94a8bcccaead869631382200f1957a963b3"
+  },
+  {
+    "product": "linen-2",
+    "view": "back",
+    "file": "images/linen-2/back.png",
+    "sha256": "28f7c545690324ab6425c126c29b19fe2ba3bc36db6f0c9086e410c502d960d9"
+  },
+  {
+    "product": "linen-2",
+    "view": "detail",
+    "file": "images/linen-2/detail.png",
+    "sha256": "492c21f077f72cde4fb334f0fc6c6f6f04c8e7d9d86ce1e943d9b10b3e5046ef"
+  },
+  {
+    "product": "linen-3",
+    "view": "front",
+    "file": "images/linen-3/front.png",
+    "sha256": "e03641d586c2c588e5e13d3b0e2a9ec029dde19f4c3b87df64e8a418d9ababe3"
+  },
+  {
+    "product": "linen-3",
+    "view": "back",
+    "file": "images/linen-3/back.png",
+    "sha256": "16ba703333934b7cb923038d97c6a3de02e5bbaead93f6ca918e1f91b5ed8ece"
+  },
+  {
+    "product": "linen-3",
+    "view": "detail",
+    "file": "images/linen-3/detail.png",
+    "sha256": "c2e3fa16f11da512b7ba994b0c3e056cdbda8a1146024f0ec8aad7d132d06085"
+  },
+  {
+    "product": "linen-4",
+    "view": "front",
+    "file": "images/linen-4/front.png",
+    "sha256": "89c86cf9b3e41756eff1d78741c6bebed55524c7017e96f8e02ffcfb2a3bc732"
+  },
+  {
+    "product": "linen-4",
+    "view": "back",
+    "file": "images/linen-4/back.png",
+    "sha256": "623f7ee709d287205949dc903f9b319f1f6070d618a721832a8738b9edb0e4f3"
+  },
+  {
+    "product": "linen-4",
+    "view": "detail",
+    "file": "images/linen-4/detail.png",
+    "sha256": "48bcc1439608459815a79dab21c4511951233485af5daaa05aec7187b693c0c6"
+  },
+  {
+    "product": "linen-5",
+    "view": "front",
+    "file": "images/linen-5/front.png",
+    "sha256": "a3eddc8880c17e05ce029d2cc9c1d918f3987f3cbae5f305333053a1c1072c23"
+  },
+  {
+    "product": "linen-5",
+    "view": "back",
+    "file": "images/linen-5/back.png",
+    "sha256": "89830984c87937cabc0b727268940cc6884bcd51d681fe13a9b14c942658fe83"
+  },
+  {
+    "product": "linen-5",
+    "view": "detail",
+    "file": "images/linen-5/detail.png",
+    "sha256": "1c93fbc41a7cd623f3fd029309a84b55e3f625ab21ecc72ba2e433eb2823b781"
+  },
+  {
+    "product": "cotton-1",
+    "view": "front",
+    "file": "images/cotton-1/front.png",
+    "sha256": "7ce67d3773543d5091a2cb777a108b3d8b27ff26edddcd17f490db4244a784c0"
+  },
+  {
+    "product": "cotton-1",
+    "view": "back",
+    "file": "images/cotton-1/back.png",
+    "sha256": "aa7f46fa038769138ef2eb59d952e44c20115c3b441672d1619521988cabea17"
+  },
+  {
+    "product": "cotton-1",
+    "view": "detail",
+    "file": "images/cotton-1/detail.png",
+    "sha256": "c9ca3d6359d1977c4c01929a23539866112bc69ebf8e294a2d8898f38bbecf8a"
+  },
+  {
+    "product": "cotton-2",
+    "view": "front",
+    "file": "images/cotton-2/front.png",
+    "sha256": "3ac51454daeed8d672fa36ad3282e12447c632bb22ae938ee975dfb3a910932e"
+  },
+  {
+    "product": "cotton-2",
+    "view": "back",
+    "file": "images/cotton-2/back.png",
+    "sha256": "fe0f132d7ee920035a63b4cf81736cd78aec120deb9a3db7fb2fba4dc3b315ab"
+  },
+  {
+    "product": "cotton-2",
+    "view": "detail",
+    "file": "images/cotton-2/detail.png",
+    "sha256": "870295245d61796385cb88dcb594ffe8ba44f4f37783eac6ded35235fa977a07"
+  },
+  {
+    "product": "cotton-3",
+    "view": "front",
+    "file": "images/cotton-3/front.png",
+    "sha256": "7ae5a001173abfcc3836e683857a2dc82dae6a4914b22b931852f0baa394849e"
+  },
+  {
+    "product": "cotton-3",
+    "view": "back",
+    "file": "images/cotton-3/back.png",
+    "sha256": "367978d66bfce0c356b4706d7ce0643f76b18976992bb7882a5949e80e2fbd0a"
+  },
+  {
+    "product": "cotton-3",
+    "view": "detail",
+    "file": "images/cotton-3/detail.png",
+    "sha256": "e2f600dc5e1fd783c293363073a716003869bc4c51edb121a2a24a4aae93fc55"
+  },
+  {
+    "product": "cotton-4",
+    "view": "front",
+    "file": "images/cotton-4/front.png",
+    "sha256": "b39cbee63828dbcd20b78b703a6af3c25dfbc4ae3586b738fd09777c7d1a88ca"
+  },
+  {
+    "product": "cotton-4",
+    "view": "back",
+    "file": "images/cotton-4/back.png",
+    "sha256": "1eb8ddabf639ca0f68a90f26574f7079fdee26925229c4f5bae63f8399c20495"
+  },
+  {
+    "product": "cotton-4",
+    "view": "detail",
+    "file": "images/cotton-4/detail.png",
+    "sha256": "82f8c6401730de8eec1187c4e06962a58dc1a685dfac30761a6f210c80cdb7e1"
+  },
+  {
+    "product": "cotton-5",
+    "view": "front",
+    "file": "images/cotton-5/front.png",
+    "sha256": "f459f19134eed90bbb98af56312c78caef9333bca4fa081dda8aee0cc5510192"
+  },
+  {
+    "product": "cotton-5",
+    "view": "back",
+    "file": "images/cotton-5/back.png",
+    "sha256": "cbec59912178d977c0e224d986ea9100fb1bab3a2a6c84a0b87e79d63ac77f87"
+  },
+  {
+    "product": "cotton-5",
+    "view": "detail",
+    "file": "images/cotton-5/detail.png",
+    "sha256": "376c35b49cc190c253fbd05ebde7cbd3b32abb3172cddcd961b5bdcc825feb5c"
+  },
+  {
+    "product": "maheshwari-1",
+    "view": "front",
+    "file": "images/maheshwari-1/front.png",
+    "sha256": "9be6a5641c5e6f630d10e57ccd90908be84aef3efacfd3d74763dbda87d8024b"
+  },
+  {
+    "product": "maheshwari-1",
+    "view": "back",
+    "file": "images/maheshwari-1/back.png",
+    "sha256": "f8247dc07fcae9c66cf30dcf8e943836764328bc8649a948be72c78f75aecd89"
+  },
+  {
+    "product": "maheshwari-1",
+    "view": "detail",
+    "file": "images/maheshwari-1/detail.png",
+    "sha256": "7dbc47d314f0d12d68e533c0a1e0faf2da7bcd85913b7a7db6ea0b13af4dee7b"
+  },
+  {
+    "product": "maheshwari-2",
+    "view": "front",
+    "file": "images/maheshwari-2/front.png",
+    "sha256": "d778918a90f6ffd33fc67e2180a4476f4d3cabb4e350cb377d86115125eb51e8"
+  },
+  {
+    "product": "maheshwari-2",
+    "view": "back",
+    "file": "images/maheshwari-2/back.png",
+    "sha256": "94fbcd4ed839c93617ffa5f81bd861ce95987b9fb67bb2cf1d6c6f15727bcdb5"
+  },
+  {
+    "product": "maheshwari-2",
+    "view": "detail",
+    "file": "images/maheshwari-2/detail.png",
+    "sha256": "3fb5c06c5ba915936246e301f8afdb4240ef86e4e4943e86a460923144666cb0"
+  },
+  {
+    "product": "maheshwari-3",
+    "view": "front",
+    "file": "images/maheshwari-3/front.png",
+    "sha256": "ba011b527411dabb483524e98ba4b367a522bab8a3b9755576336a5c3cef586c"
+  },
+  {
+    "product": "maheshwari-3",
+    "view": "back",
+    "file": "images/maheshwari-3/back.png",
+    "sha256": "38209f0c2a029f53aed3640c8f5650681617680806489ff49c25aed919affe85"
+  },
+  {
+    "product": "maheshwari-3",
+    "view": "detail",
+    "file": "images/maheshwari-3/detail.png",
+    "sha256": "1032d7a9b579a480911ca9366ecfaf51071ef06e2ff1aadf6b395cf2e539f3c6"
+  },
+  {
+    "product": "maheshwari-4",
+    "view": "front",
+    "file": "images/maheshwari-4/front.png",
+    "sha256": "9b84a1e4dc3299151a11cc41de0c0294458fc6a1d54b14b3554cca45f654aa7f"
+  },
+  {
+    "product": "maheshwari-4",
+    "view": "back",
+    "file": "images/maheshwari-4/back.png",
+    "sha256": "b92b3e3c116657ed47f281b4a07ee42d7a524e8535a685ed530b59da444cb6cf"
+  },
+  {
+    "product": "maheshwari-4",
+    "view": "detail",
+    "file": "images/maheshwari-4/detail.png",
+    "sha256": "0091843866cf916ae3df39c42496f5689815c7976c20a4b85e630b2d2efab67e"
+  },
+  {
+    "product": "maheshwari-5",
+    "view": "front",
+    "file": "images/maheshwari-5/front.png",
+    "sha256": "9d28e4acb17660b32367a9dafc363aba488db8d4baaf28f48fe6014a5fe5ccc9"
+  },
+  {
+    "product": "maheshwari-5",
+    "view": "back",
+    "file": "images/maheshwari-5/back.png",
+    "sha256": "41b4b2aef65308354d209c7a2975927974caebfa0106a435e8966395b0af766e"
+  },
+  {
+    "product": "maheshwari-5",
+    "view": "detail",
+    "file": "images/maheshwari-5/detail.png",
+    "sha256": "4c354dac8234d7749b6b7a48da3b3058b77b73cab42481841af7e338d68421e1"
+  },
+  {
+    "product": "banarasi-1",
+    "view": "front",
+    "file": "images/banarasi-1/front.png",
+    "sha256": "ab1709de37b29064a81fc47657c9dc962c0ddf3371ce12f9ceb84b250aac7163"
+  },
+  {
+    "product": "banarasi-1",
+    "view": "back",
+    "file": "images/banarasi-1/back.png",
+    "sha256": "435a753bc20402d32dd55df07aa531ae230d4780b1815620c0b88039b66a9ca1"
+  },
+  {
+    "product": "banarasi-1",
+    "view": "detail",
+    "file": "images/banarasi-1/detail.png",
+    "sha256": "350382097927c44b9453c324bae19da26ffadbfcf2dcfaf38a8307484bc67c89"
+  },
+  {
+    "product": "banarasi-2",
+    "view": "front",
+    "file": "images/banarasi-2/front.png",
+    "sha256": "6bfd8024890f2c1de4b847563d98b701ac5f880db9e6123ac4b259a103bc8817"
+  },
+  {
+    "product": "banarasi-2",
+    "view": "back",
+    "file": "images/banarasi-2/back.png",
+    "sha256": "59a2bdd666a355567ba586b5861ee2f0c8cae8637ae0e696fe1cade0bd5c8f50"
+  },
+  {
+    "product": "banarasi-2",
+    "view": "detail",
+    "file": "images/banarasi-2/detail.png",
+    "sha256": "e311f594a42653c293862683174cc9bce866996c75b57f8eb0236cd2d9f72781"
+  },
+  {
+    "product": "banarasi-3",
+    "view": "front",
+    "file": "images/banarasi-3/front.png",
+    "sha256": "6ccb0a5935d0bdcccf602abcfb6334873e7c5a4216f932932467ea218d24857c"
+  },
+  {
+    "product": "banarasi-3",
+    "view": "back",
+    "file": "images/banarasi-3/back.png",
+    "sha256": "68dcd0d0e4039b1adf278410d551f382fccbc34f6543ac67eac50b37ec1ea4dc"
+  },
+  {
+    "product": "banarasi-3",
+    "view": "detail",
+    "file": "images/banarasi-3/detail.png",
+    "sha256": "677e48acfec3276abb4f0a4b521dadb62eb00bb1b48c0af6355b5edc3cae3704"
+  },
+  {
+    "product": "banarasi-4",
+    "view": "front",
+    "file": "images/banarasi-4/front.png",
+    "sha256": "7629eac7a5336b1a9f6c7258660388fae6cfa1101db07290e3fc54a3e9bcf06f"
+  },
+  {
+    "product": "banarasi-4",
+    "view": "back",
+    "file": "images/banarasi-4/back.png",
+    "sha256": "64d09b219041d5e3001720a7c7067fad097d2e373d2de69cc635b06f3c47e4aa"
+  },
+  {
+    "product": "banarasi-4",
+    "view": "detail",
+    "file": "images/banarasi-4/detail.png",
+    "sha256": "f33410435068e13fc49eba12b40585a2754123164e0928a0b06a0712012341a1"
+  },
+  {
+    "product": "banarasi-5",
+    "view": "front",
+    "file": "images/banarasi-5/front.png",
+    "sha256": "0ed4e2be7ebe801ed7eb351d02b9bf9f42eb8fba08a48634276469f2b5db5ce3"
+  },
+  {
+    "product": "banarasi-5",
+    "view": "back",
+    "file": "images/banarasi-5/back.png",
+    "sha256": "d303745fefff3badc19fc5ef2da0ff69a3b17f71a13b6842d8f8975879ebb904"
+  },
+  {
+    "product": "banarasi-5",
+    "view": "detail",
+    "file": "images/banarasi-5/detail.png",
+    "sha256": "95bb7357325d2d3b2ea6513d068d060a89a53d2e55eb64bc7a7c78618b55dcef"
+  }
+]

@@ -1,0 +1,627 @@
+[
+  {
+    "id": "chanderi-1",
+    "name": "Chanderi 1",
+    "category": "Chanderi",
+    "price": 2499,
+    "stock": 10,
+    "description": "Blush pink, tiny gold buti motifs, narrow gold border. A concept design from our Chanderi collection.",
+    "images": [
+      {
+        "src": "images/chanderi-1/front.png",
+        "label": "Front",
+        "alt": "Chanderi 1 — front view"
+      },
+      {
+        "src": "images/chanderi-1/back.png",
+        "label": "Back",
+        "alt": "Chanderi 1 — back view"
+      },
+      {
+        "src": "images/chanderi-1/detail.png",
+        "label": "Pallu & border",
+        "alt": "Chanderi 1 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "chanderi-2",
+    "name": "Chanderi 2",
+    "category": "Chanderi",
+    "price": 2799,
+    "stock": 10,
+    "description": "Ivory, tiny teal floral buti motifs, antique gold border. A concept design from our Chanderi collection.",
+    "images": [
+      {
+        "src": "images/chanderi-2/front.png",
+        "label": "Front",
+        "alt": "Chanderi 2 — front view"
+      },
+      {
+        "src": "images/chanderi-2/back.png",
+        "label": "Back",
+        "alt": "Chanderi 2 — back view"
+      },
+      {
+        "src": "images/chanderi-2/detail.png",
+        "label": "Pallu & border",
+        "alt": "Chanderi 2 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "chanderi-3",
+    "name": "Chanderi 3",
+    "category": "Chanderi",
+    "price": 3099,
+    "stock": 10,
+    "description": "Mustard yellow, small red floral buti motifs, fine red and gold border. A concept design from our Chanderi collection.",
+    "images": [
+      {
+        "src": "images/chanderi-3/front.png",
+        "label": "Front",
+        "alt": "Chanderi 3 — front view"
+      },
+      {
+        "src": "images/chanderi-3/back.png",
+        "label": "Back",
+        "alt": "Chanderi 3 — back view"
+      },
+      {
+        "src": "images/chanderi-3/detail.png",
+        "label": "Pallu & border",
+        "alt": "Chanderi 3 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "chanderi-4",
+    "name": "Chanderi 4",
+    "category": "Chanderi",
+    "price": 3399,
+    "stock": 10,
+    "description": "Pale lavender, tiny silver buti motifs, narrow silver border. A concept design from our Chanderi collection.",
+    "images": [
+      {
+        "src": "images/chanderi-4/front.png",
+        "label": "Front",
+        "alt": "Chanderi 4 — front view"
+      },
+      {
+        "src": "images/chanderi-4/back.png",
+        "label": "Back",
+        "alt": "Chanderi 4 — back view"
+      },
+      {
+        "src": "images/chanderi-4/detail.png",
+        "label": "Pallu & border",
+        "alt": "Chanderi 4 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "chanderi-5",
+    "name": "Chanderi 5",
+    "category": "Chanderi",
+    "price": 3699,
+    "stock": 10,
+    "description": "Deep teal, small gold geometric buti motifs, delicate gold border. A concept design from our Chanderi collection.",
+    "images": [
+      {
+        "src": "images/chanderi-5/front.png",
+        "label": "Front",
+        "alt": "Chanderi 5 — front view"
+      },
+      {
+        "src": "images/chanderi-5/back.png",
+        "label": "Back",
+        "alt": "Chanderi 5 — back view"
+      },
+      {
+        "src": "images/chanderi-5/detail.png",
+        "label": "Pallu & border",
+        "alt": "Chanderi 5 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "linen-1",
+    "name": "Linen 1",
+    "category": "Linen",
+    "price": 1899,
+    "stock": 10,
+    "description": "Natural oatmeal beige with terracotta border and striped pallu. A concept design from our Linen collection.",
+    "images": [
+      {
+        "src": "images/linen-1/front.png",
+        "label": "Front",
+        "alt": "Linen 1 — front view"
+      },
+      {
+        "src": "images/linen-1/back.png",
+        "label": "Back",
+        "alt": "Linen 1 — back view"
+      },
+      {
+        "src": "images/linen-1/detail.png",
+        "label": "Pallu & border",
+        "alt": "Linen 1 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "linen-2",
+    "name": "Linen 2",
+    "category": "Linen",
+    "price": 2199,
+    "stock": 10,
+    "description": "Sage green with ivory woven stripe border and fringed pallu. A concept design from our Linen collection.",
+    "images": [
+      {
+        "src": "images/linen-2/front.png",
+        "label": "Front",
+        "alt": "Linen 2 — front view"
+      },
+      {
+        "src": "images/linen-2/back.png",
+        "label": "Back",
+        "alt": "Linen 2 — back view"
+      },
+      {
+        "src": "images/linen-2/detail.png",
+        "label": "Pallu & border",
+        "alt": "Linen 2 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "linen-3",
+    "name": "Linen 3",
+    "category": "Linen",
+    "price": 2499,
+    "stock": 10,
+    "description": "Dusty rose with natural beige border and fine ivory stripes. A concept design from our Linen collection.",
+    "images": [
+      {
+        "src": "images/linen-3/front.png",
+        "label": "Front",
+        "alt": "Linen 3 — front view"
+      },
+      {
+        "src": "images/linen-3/back.png",
+        "label": "Back",
+        "alt": "Linen 3 — back view"
+      },
+      {
+        "src": "images/linen-3/detail.png",
+        "label": "Pallu & border",
+        "alt": "Linen 3 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "linen-4",
+    "name": "Linen 4",
+    "category": "Linen",
+    "price": 2799,
+    "stock": 10,
+    "description": "Denim blue with thin off-white stripe border and fringed pallu. A concept design from our Linen collection.",
+    "images": [
+      {
+        "src": "images/linen-4/front.png",
+        "label": "Front",
+        "alt": "Linen 4 — front view"
+      },
+      {
+        "src": "images/linen-4/back.png",
+        "label": "Back",
+        "alt": "Linen 4 — back view"
+      },
+      {
+        "src": "images/linen-4/detail.png",
+        "label": "Pallu & border",
+        "alt": "Linen 4 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "linen-5",
+    "name": "Linen 5",
+    "category": "Linen",
+    "price": 3099,
+    "stock": 10,
+    "description": "Charcoal grey with ochre border and sparse ochre woven stripes. A concept design from our Linen collection.",
+    "images": [
+      {
+        "src": "images/linen-5/front.png",
+        "label": "Front",
+        "alt": "Linen 5 — front view"
+      },
+      {
+        "src": "images/linen-5/back.png",
+        "label": "Back",
+        "alt": "Linen 5 — back view"
+      },
+      {
+        "src": "images/linen-5/detail.png",
+        "label": "Pallu & border",
+        "alt": "Linen 5 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "cotton-1",
+    "name": "Cotton 1",
+    "category": "Cotton",
+    "price": 1299,
+    "stock": 10,
+    "description": "Indigo blue with small ivory floral block-print motifs. A concept design from our Cotton collection.",
+    "images": [
+      {
+        "src": "images/cotton-1/front.png",
+        "label": "Front",
+        "alt": "Cotton 1 — front view"
+      },
+      {
+        "src": "images/cotton-1/back.png",
+        "label": "Back",
+        "alt": "Cotton 1 — back view"
+      },
+      {
+        "src": "images/cotton-1/detail.png",
+        "label": "Pallu & border",
+        "alt": "Cotton 1 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "cotton-2",
+    "name": "Cotton 2",
+    "category": "Cotton",
+    "price": 1599,
+    "stock": 10,
+    "description": "Brick red with ivory geometric block-print motifs and patterned border. A concept design from our Cotton collection.",
+    "images": [
+      {
+        "src": "images/cotton-2/front.png",
+        "label": "Front",
+        "alt": "Cotton 2 — front view"
+      },
+      {
+        "src": "images/cotton-2/back.png",
+        "label": "Back",
+        "alt": "Cotton 2 — back view"
+      },
+      {
+        "src": "images/cotton-2/detail.png",
+        "label": "Pallu & border",
+        "alt": "Cotton 2 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "cotton-3",
+    "name": "Cotton 3",
+    "category": "Cotton",
+    "price": 1899,
+    "stock": 10,
+    "description": "Mustard yellow with indigo floral block-print motifs and indigo border. A concept design from our Cotton collection.",
+    "images": [
+      {
+        "src": "images/cotton-3/front.png",
+        "label": "Front",
+        "alt": "Cotton 3 — front view"
+      },
+      {
+        "src": "images/cotton-3/back.png",
+        "label": "Back",
+        "alt": "Cotton 3 — back view"
+      },
+      {
+        "src": "images/cotton-3/detail.png",
+        "label": "Pallu & border",
+        "alt": "Cotton 3 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "cotton-4",
+    "name": "Cotton 4",
+    "category": "Cotton",
+    "price": 2199,
+    "stock": 10,
+    "description": "Ivory with cobalt blue floral block-print motifs and cobalt border. A concept design from our Cotton collection.",
+    "images": [
+      {
+        "src": "images/cotton-4/front.png",
+        "label": "Front",
+        "alt": "Cotton 4 — front view"
+      },
+      {
+        "src": "images/cotton-4/back.png",
+        "label": "Back",
+        "alt": "Cotton 4 — back view"
+      },
+      {
+        "src": "images/cotton-4/detail.png",
+        "label": "Pallu & border",
+        "alt": "Cotton 4 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "cotton-5",
+    "name": "Cotton 5",
+    "category": "Cotton",
+    "price": 2499,
+    "stock": 10,
+    "description": "Forest green with fine ivory checks and wide ivory stripe border. A concept design from our Cotton collection.",
+    "images": [
+      {
+        "src": "images/cotton-5/front.png",
+        "label": "Front",
+        "alt": "Cotton 5 — front view"
+      },
+      {
+        "src": "images/cotton-5/back.png",
+        "label": "Back",
+        "alt": "Cotton 5 — back view"
+      },
+      {
+        "src": "images/cotton-5/detail.png",
+        "label": "Pallu & border",
+        "alt": "Cotton 5 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "maheshwari-1",
+    "name": "Maheshwari 1",
+    "category": "Maheshwari",
+    "price": 2999,
+    "stock": 10,
+    "description": "Sage green with burgundy and gold geometric borders and striped pallu. A concept design from our Maheshwari collection.",
+    "images": [
+      {
+        "src": "images/maheshwari-1/front.png",
+        "label": "Front",
+        "alt": "Maheshwari 1 — front view"
+      },
+      {
+        "src": "images/maheshwari-1/back.png",
+        "label": "Back",
+        "alt": "Maheshwari 1 — back view"
+      },
+      {
+        "src": "images/maheshwari-1/detail.png",
+        "label": "Pallu & border",
+        "alt": "Maheshwari 1 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "maheshwari-2",
+    "name": "Maheshwari 2",
+    "category": "Maheshwari",
+    "price": 3299,
+    "stock": 10,
+    "description": "Magenta with fine antique gold geometric borders and striped pallu. A concept design from our Maheshwari collection.",
+    "images": [
+      {
+        "src": "images/maheshwari-2/front.png",
+        "label": "Front",
+        "alt": "Maheshwari 2 — front view"
+      },
+      {
+        "src": "images/maheshwari-2/back.png",
+        "label": "Back",
+        "alt": "Maheshwari 2 — back view"
+      },
+      {
+        "src": "images/maheshwari-2/detail.png",
+        "label": "Pallu & border",
+        "alt": "Maheshwari 2 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "maheshwari-3",
+    "name": "Maheshwari 3",
+    "category": "Maheshwari",
+    "price": 3599,
+    "stock": 10,
+    "description": "Ivory with black and gold geometric borders and striped pallu. A concept design from our Maheshwari collection.",
+    "images": [
+      {
+        "src": "images/maheshwari-3/front.png",
+        "label": "Front",
+        "alt": "Maheshwari 3 — front view"
+      },
+      {
+        "src": "images/maheshwari-3/back.png",
+        "label": "Back",
+        "alt": "Maheshwari 3 — back view"
+      },
+      {
+        "src": "images/maheshwari-3/detail.png",
+        "label": "Pallu & border",
+        "alt": "Maheshwari 3 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "maheshwari-4",
+    "name": "Maheshwari 4",
+    "category": "Maheshwari",
+    "price": 3899,
+    "stock": 10,
+    "description": "Rust orange with deep teal and gold geometric borders and striped pallu. A concept design from our Maheshwari collection.",
+    "images": [
+      {
+        "src": "images/maheshwari-4/front.png",
+        "label": "Front",
+        "alt": "Maheshwari 4 — front view"
+      },
+      {
+        "src": "images/maheshwari-4/back.png",
+        "label": "Back",
+        "alt": "Maheshwari 4 — back view"
+      },
+      {
+        "src": "images/maheshwari-4/detail.png",
+        "label": "Pallu & border",
+        "alt": "Maheshwari 4 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "maheshwari-5",
+    "name": "Maheshwari 5",
+    "category": "Maheshwari",
+    "price": 4199,
+    "stock": 10,
+    "description": "Royal blue with narrow gold geometric borders and gold striped pallu. A concept design from our Maheshwari collection.",
+    "images": [
+      {
+        "src": "images/maheshwari-5/front.png",
+        "label": "Front",
+        "alt": "Maheshwari 5 — front view"
+      },
+      {
+        "src": "images/maheshwari-5/back.png",
+        "label": "Back",
+        "alt": "Maheshwari 5 — back view"
+      },
+      {
+        "src": "images/maheshwari-5/detail.png",
+        "label": "Pallu & border",
+        "alt": "Maheshwari 5 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "banarasi-1",
+    "name": "Banarasi 1",
+    "category": "Banarasi",
+    "price": 4999,
+    "stock": 10,
+    "description": "Deep burgundy with ornate gold floral brocade and elaborate gold pallu. A concept design from our Banarasi collection.",
+    "images": [
+      {
+        "src": "images/banarasi-1/front.png",
+        "label": "Front",
+        "alt": "Banarasi 1 — front view"
+      },
+      {
+        "src": "images/banarasi-1/back.png",
+        "label": "Back",
+        "alt": "Banarasi 1 — back view"
+      },
+      {
+        "src": "images/banarasi-1/detail.png",
+        "label": "Pallu & border",
+        "alt": "Banarasi 1 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "banarasi-2",
+    "name": "Banarasi 2",
+    "category": "Banarasi",
+    "price": 5299,
+    "stock": 10,
+    "description": "Emerald green with gold floral brocade and elaborate gold pallu. A concept design from our Banarasi collection.",
+    "images": [
+      {
+        "src": "images/banarasi-2/front.png",
+        "label": "Front",
+        "alt": "Banarasi 2 — front view"
+      },
+      {
+        "src": "images/banarasi-2/back.png",
+        "label": "Back",
+        "alt": "Banarasi 2 — back view"
+      },
+      {
+        "src": "images/banarasi-2/detail.png",
+        "label": "Pallu & border",
+        "alt": "Banarasi 2 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "banarasi-3",
+    "name": "Banarasi 3",
+    "category": "Banarasi",
+    "price": 5599,
+    "stock": 10,
+    "description": "Royal purple with antique gold paisley brocade and ornate gold pallu. A concept design from our Banarasi collection.",
+    "images": [
+      {
+        "src": "images/banarasi-3/front.png",
+        "label": "Front",
+        "alt": "Banarasi 3 — front view"
+      },
+      {
+        "src": "images/banarasi-3/back.png",
+        "label": "Back",
+        "alt": "Banarasi 3 — back view"
+      },
+      {
+        "src": "images/banarasi-3/detail.png",
+        "label": "Pallu & border",
+        "alt": "Banarasi 3 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "banarasi-4",
+    "name": "Banarasi 4",
+    "category": "Banarasi",
+    "price": 5899,
+    "stock": 10,
+    "description": "Traditional red with dense gold floral brocade and ornate gold pallu. A concept design from our Banarasi collection.",
+    "images": [
+      {
+        "src": "images/banarasi-4/front.png",
+        "label": "Front",
+        "alt": "Banarasi 4 — front view"
+      },
+      {
+        "src": "images/banarasi-4/back.png",
+        "label": "Back",
+        "alt": "Banarasi 4 — back view"
+      },
+      {
+        "src": "images/banarasi-4/detail.png",
+        "label": "Pallu & border",
+        "alt": "Banarasi 4 — pallu & border view"
+      }
+    ]
+  },
+  {
+    "id": "banarasi-5",
+    "name": "Banarasi 5",
+    "category": "Banarasi",
+    "price": 6199,
+    "stock": 10,
+    "description": "Midnight navy with silver floral brocade and ornate silver pallu. A concept design from our Banarasi collection.",
+    "images": [
+      {
+        "src": "images/banarasi-5/front.png",
+        "label": "Front",
+        "alt": "Banarasi 5 — front view"
+      },
+      {
+        "src": "images/banarasi-5/back.png",
+        "label": "Back",
+        "alt": "Banarasi 5 — back view"
+      },
+      {
+        "src": "images/banarasi-5/detail.png",
+        "label": "Pallu & border",
+        "alt": "Banarasi 5 — pallu & border view"
+      }
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "brand": {
+    "name": "Laxmi Handlooms and Sarees",
+    "tagline": "Elegance in every fold",
+    "announcement": "Discover a drape for every chapter.",
+    "description": "Sarees for everyday grace and extraordinary moments.",
+    "favicon": "favicon.svg"
+  },
+  "theme": {
+    "background": "#faf8f4",
+    "surface": "#fffdf9",
+    "accent": "#582638",
+    "text": "#302824",
+    "muted": "#756a61",
+    "border": "#e5ddd3"
+  },
+  "commerce": {
+    "currency": "INR",
+    "locale": "en-IN",
+    "mode": "order-request",
+    "demoNotice": "Demo boutique · AI-generated concept photographs · Sample prices"
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "hours": "Contact us using the enquiry form."
+  },
+  "homepage": {
+    "eyebrow": "THE SAREE EDIT",
+    "title": "A little tradition.\nEntirely you.",
+    "description": "Thoughtful colours. Beautiful details. A collection for the moments that become your story.",
+    "heroProductId": "chanderi-1",
+    "heroCaption": "Chanderi 1 · The blush edit",
+    "featuredIds": [
+      "chanderi-2",
+      "linen-3",
+      "cotton-1",
+      "maheshwari-1",
+      "banarasi-2",
+      "chanderi-5"
+    ],
+    "featuredTitle": "The pieces you’ll come back to.",
+    "showCategories": true,
+    "showFeatured": true
+  },
+  "categories": [
+    {
+      "name": "Chanderi",
+      "slug": "chanderi",
+      "description": "Soft hues & golden details"
+    },
+    {
+      "name": "Linen",
+      "slug": "linen",
+      "description": "Earthy tones & quiet texture"
+    },
+    {
+      "name": "Cotton",
+      "slug": "cotton",
+      "description": "Prints for everyday moments"
+    },
+    {
+      "name": "Maheshwari",
+      "slug": "maheshwari",
+      "description": "Geometry, colour & character"
+    },
+    {
+      "name": "Banarasi",
+      "slug": "banarasi",
+      "description": "Rich colour & ornate detail"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "Shop Sarees",
+      "href": "products.html"
+    },
+    {
+      "label": "Our Story",
+      "href": "about.html"
+    },
+    {
+      "label": "Contact",
+      "href": "contact.html"
+    },
+    {
+      "label": "Your Bag",
+      "href": "cart.html"
+    },
+    {
+      "label": "My Account",
+      "href": "account.html"
+    }
+  ],
+  "deployment": {
+    "apiBaseUrl": "",
+    "assetBaseUrl": ""
+  },
+  "content": {
+    "aboutTitle": "A love for the saree.",
+    "aboutText": "A saree holds more than colour and pattern. It carries memories, personal style, and the joy of dressing for yourself. Laxmi Handlooms and Sarees is a boutique concept celebrating that connection, from everyday cotton to occasion-inspired drapes.",
+    "contactTitle": "A conversation starts here.",
+    "contactText": "Choosing a saree should feel personal. Ask us about a design, a detail, or something you have in mind.",
+    "footerText": "Beautiful drapes. Meaningful moments."
+  }
+}

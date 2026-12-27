@@ -1,0 +1,12 @@
+# Private: owner password and customer records
+.env
+.env.*
+!.env.example
+backend/data/
+public/images/uploads/
+
+node_modules/
+dist/
+/*.png
+*.log
+.claude/settings.local.json

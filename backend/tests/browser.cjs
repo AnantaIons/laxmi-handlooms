@@ -1,0 +1,92 @@
+const { chromium, expect } = require('@playwright/test');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+(async () => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'atelier-browser-'));
+  process.env.DATA_DIR = temp;
+  const server = require('../server').listen(0, '127.0.0.1');
+  await new Promise(r => server.once('listening', r));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage(), errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base + '/products.html');
+    await expect(page.locator('.product-card')).toHaveCount(25);
+    await expect(page.locator('.product-card img').first()).toHaveJSProperty('complete', true);
+    const image = await page.locator('.product-image-link').first().boundingBox();
+    if (image.height > 361) throw new Error('Catalogue image too tall');
+    await page.screenshot({ path: path.join(__dirname, '../catalogue-desktop.png'), fullPage: false });
+    await page.goto(base + '/product.html?id=chanderi-1');
+    await expect(page.locator('#product-detail')).toBeVisible();
+    if ((await page.locator('#product-image').boundingBox()).height > 581) throw new Error('Product image too tall');
+    await page.locator('#add-to-bag').click();
+    await page.goto(base + '/checkout.html');
+    await expect(page.locator('#checkout-form fieldset')).toHaveJSProperty('disabled', false);
+    const other = await context.newPage(); await other.goto(base + '/cart.html');
+    await other.evaluate(() => localStorage.setItem('saree-cart', JSON.stringify([{ id: 'chanderi-1', quantity: 2 }])));
+    await expect(page.locator('#order-summary')).toContainText('× 2');
+    await expect(page.locator('#order-status')).toContainText('another tab');
+    await page.goto(base + '/account.html?next=checkout');
+    await expect(page.locator('#customer-register fieldset')).toHaveJSProperty('disabled', false);
+    await page.locator('#register-name').fill('Browser Customer');
+    await page.locator('#register-email').fill('browser@example.com');
+    await page.locator('#register-password').fill('browser-password-123');
+    await page.locator('#register-confirm').fill('browser-password-123');
+    await page.locator('#customer-register button').click();
+    await expect(page.locator('#account-member')).toBeVisible();
+    await expect(page.locator('#recovery-code')).toHaveText(/^[a-f0-9]{48}$/);
+    await expect(page.locator('#continue-checkout')).toBeHidden();
+    await page.locator('#recovery-saved').check();
+    await page.locator('#profile-phone').fill('9876543210');
+    await page.locator('#profile-address').fill('A full browser test address, Jaipur');
+    await page.locator('#profile-form button').click();
+    await expect(page.locator('#account-status')).toHaveText('Delivery details saved.');
+    await page.locator('#continue-checkout').click();
+    await expect(page.locator('#phone')).toHaveValue('9876543210');
+    await expect(page.locator('#email')).toHaveValue('browser@example.com');
+    await page.locator('#checkout-form button').click();
+    await expect(page.locator('#order-status')).toContainText('Reference SA-');
+    await page.goto(base + '/account.html');
+    await expect(page.locator('#order-history .record')).toHaveCount(1);
+    await expect(page.locator('#order-history')).toContainText('× 2');
+    await page.screenshot({ path: path.join(__dirname, '../account-desktop.png'), fullPage: true });
+    await page.locator('#customer-logout').click();
+    await expect(page.locator('#account-member')).toBeHidden();
+    await page.locator('#login-email').fill('browser@example.com');
+    await page.locator('#login-password').fill('browser-password-123');
+    await page.locator('#customer-login button').click();
+    await expect(page.locator('#order-history .record')).toHaveCount(1);
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const route of ['index.html', 'products.html', 'product.html?id=chanderi-1', 'account.html']) {
+        await page.goto(base + '/' + route); await page.evaluate(() => window.AtelierReady);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+        if (overflow) throw new Error('Horizontal overflow at ' + width + ' on ' + route);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + '/product.html?id=chanderi-1'); await expect(page.locator('#product-detail')).toBeVisible();
+    await page.screenshot({ path: path.join(__dirname, '../product-mobile.png'), fullPage: true });
+    const failed = await context.newPage();
+    await failed.route('**/store.config.json', route => route.abort());
+    await failed.goto(base + '/checkout.html');
+    await expect(failed.locator('#checkout-form fieldset')).toHaveJSProperty('disabled', true);
+    await expect(failed.locator('#checkout-form')).toHaveAttribute('method', 'post');
+    const noJs = await browser.newContext({ javaScriptEnabled: false });
+    const disabled = await noJs.newPage(); await disabled.goto(base + '/contact.html');
+    await expect(disabled.locator('#contact-form fieldset')).toHaveJSProperty('disabled', true);
+    const contact = await context.newPage(); await contact.route('**/api/products', route => route.abort());
+    await contact.goto(base + '/contact.html'); await expect(contact.locator('#contact-form fieldset')).toHaveJSProperty('disabled', false);
+    if (errors.length) throw new Error(errors.join('\n'));
+    console.log('PASS: desktop/mobile sizing, cross-tab checkout, registration, profile, checkout prefill, private history, logout/login, safe failure and no-JS forms.');
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(r => server.close(r));
+    if (!path.resolve(temp).startsWith(path.resolve(os.tmpdir()) + path.sep)) throw new Error('Unexpected test directory');
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

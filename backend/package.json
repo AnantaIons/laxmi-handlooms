@@ -1,0 +1,27 @@
+{
+  "name": "saree-atelier",
+  "version": "2.1.0",
+  "description": "Configurable saree boutique with product galleries, owner uploads and order requests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.cjs",
+    "optimize:images": "node optimize-images.js",
+    "build:preview": "node build-preview.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sharp": "^0.35.5"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}
