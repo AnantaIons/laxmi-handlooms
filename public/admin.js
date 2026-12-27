@@ -9,7 +9,12 @@
   const select=$('#admin-product');select.replaceChildren(new Option('Choose a saree',''));
   A.products.forEach(p=>select.append(new Option(p.name,p.id)));select.value=selected;
  }
- A.config.categories.forEach(c=>$('#edit-category').append(new Option(c.name,c.name)));
+ let categories=A.config.categories;
+ function renderCategoryOptions(){$('#edit-category').replaceChildren(...categories.map(c=>new Option(c.name,c.name)));}
+ renderCategoryOptions();
+ const detailKeys=['fabric','length','blouse','care'];
+ function showTab(name){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==name);}
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
  function renderGallery(){
   const grid=$('#admin-gallery');grid.replaceChildren();
   images.forEach((photo,index)=>{
@@ -26,14 +31,14 @@
   });
  }
  function newProduct(){
-  editing=false;$('#product-form').reset();$('#edit-id').disabled=false;$('#editor-title').textContent='Add a product';$('#admin-product').value='';images=[];
-  const first=A.config.categories[0];$('#edit-category').value=first.name;$('#edit-stock').value=10;renderGallery();suggestId();
+  editing=false;$('#delete-product').hidden=true;$('#product-form').reset();$('#edit-id').disabled=false;$('#editor-title').textContent='Add a product';$('#admin-product').value='';images=[];
+  const first=categories[0];$('#edit-category').value=first.name;$('#edit-stock').value=10;renderGallery();suggestId();
  }
- function suggestId(){if(editing)return;const category=A.config.categories.find(c=>c.name===$('#edit-category').value);let n=1;while(A.products.some(p=>p.id===`${category.slug}-${n}`))n++;$('#edit-id').value=`${category.slug}-${n}`;$('#edit-name').value=`${category.name} ${n}`;}
+ function suggestId(){if(editing)return;const category=categories.find(c=>c.name===$('#edit-category').value);let n=1;while(A.products.some(p=>p.id===`${category.slug}-${n}`))n++;$('#edit-id').value=`${category.slug}-${n}`;$('#edit-name').value=`${category.name} ${n}`;}
  $('#edit-category').addEventListener('change',suggestId);$('#new-product').addEventListener('click',newProduct);
  $('#admin-product').addEventListener('change',()=>{
   const p=A.products.find(p=>p.id===$('#admin-product').value);if(!p){newProduct();return;}
-  editing=true;$('#editor-title').textContent='Edit '+p.name;$('#edit-id').value=p.id;$('#edit-id').disabled=true;$('#edit-name').value=p.name;$('#edit-category').value=p.category;$('#edit-price').value=p.price;$('#edit-stock').value=p.stock;$('#edit-description').value=p.description;$('#upload-images').value='';images=p.images.map(i=>({...i}));renderGallery();
+  editing=true;$('#editor-title').textContent='Edit '+p.name;$('#edit-id').value=p.id;$('#edit-id').disabled=true;$('#edit-name').value=p.name;$('#edit-category').value=p.category;$('#edit-price').value=p.price;$('#edit-stock').value=p.stock;$('#edit-description').value=p.description;detailKeys.forEach(k=>$('#edit-'+k).value=p.details?.[k]||'');$('#delete-product').hidden=false;$('#upload-images').value='';images=p.images.map(i=>({...i}));renderGallery();
  });
  function readFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Could not read '+file.name));reader.readAsDataURL(file);});}
  $('#upload-button').addEventListener('click',async()=>{
@@ -51,7 +56,66 @@
   const id=$('#edit-id').value.trim();
   if(!editing&&A.products.some(p=>p.id===id)){report('That product ID already exists. Choose it in the edit list or use another ID.');return;}
   button.disabled=true;report('Saving product…');
-  try{await call('/products/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({name:$('#edit-name').value,category:$('#edit-category').value,price:Number($('#edit-price').value),stock:Number($('#edit-stock').value),description:$('#edit-description').value,images})});await A.refreshProducts();renderOptions(id);editing=true;$('#edit-id').disabled=true;$('#editor-title').textContent='Edit '+$('#edit-name').value;report('Product saved. Refresh a store page to see your changes.');}catch(error){report(error.message);}finally{button.disabled=false;}
+  try{await call('/products/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({name:$('#edit-name').value,category:$('#edit-category').value,price:Number($('#edit-price').value),stock:Number($('#edit-stock').value),description:$('#edit-description').value,details:Object.fromEntries(detailKeys.map(k=>[k,$('#edit-'+k).value])),images})});await A.refreshProducts();renderOptions(id);await loadSettings(true);editing=true;$('#delete-product').hidden=false;$('#edit-id').disabled=true;$('#editor-title').textContent='Edit '+$('#edit-name').value;report('Product saved. Refresh a store page to see your changes.');}catch(error){report(error.message);}finally{button.disabled=false;}
+ });
+ $('#delete-product').addEventListener('click',async()=>{
+  const id=$('#edit-id').value,button=$('#delete-product');
+  if(!editing||!confirm(`Delete ${$('#edit-name').value} from the shop? This cannot be undone. To hide it from sale instead, set its stock to 0.`))return;
+  button.disabled=true;
+  try{await call('/products/'+encodeURIComponent(id),{method:'DELETE'});await A.refreshProducts();renderOptions();await loadSettings(true);newProduct();report('Saree deleted.');}catch(e){report(e.message);}finally{button.disabled=false;}
+ });
+ // The store details form is built from the list the server sends, so both always agree.
+ let readers={};
+ function field(def,value){
+  const box=document.createElement('div'),label=document.createElement('label'),id='set-'+def.key.replace('.','-');box.className='field';label.htmlFor=id;label.textContent=def.label;
+  let input;
+  if(def.type==='products'){
+   const set=document.createElement('fieldset'),legend=document.createElement('legend');set.className='choice-list';legend.textContent=`${def.label} (up to ${def.max})`;set.append(legend);
+   const order=[...value.map(id=>A.products.find(p=>p.id===id)).filter(Boolean),...A.products.filter(p=>!value.includes(p.id))];
+   for(const p of order){const line=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=p.id;check.checked=value.includes(p.id);line.className='check-label';line.append(check,p.name);set.append(line);}
+   readers[def.key]=()=>[...set.querySelectorAll('input:checked')].map(i=>i.value);box.append(set);return box;
+  }
+  if(def.type==='image'){
+   let current=value;const img=document.createElement('img'),alt=document.createElement('input');img.className='settings-photo';
+   const show=()=>{if(current?.src){A.setImage(img,current,'200px');alt.value=current.alt||'';}};show();
+   input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';
+   alt.maxLength=200;alt.setAttribute('aria-label',def.label+' description');alt.placeholder='Describe the photograph';
+   input.addEventListener('change',async()=>{
+    const file=input.files[0];if(!file)return;if(file.size>3*1024*1024){report('Each photograph must be smaller than 3 MB.');input.value='';return;}
+    input.disabled=true;report('Uploading photograph…');
+    try{const result=await call('/uploads',{method:'POST',body:JSON.stringify({files:[{data:await readFile(file)}]})});current=result.images[0];show();report('Photograph uploaded. Save store details to use it.');}catch(e){report(e.message);}finally{input.disabled=false;input.value='';}
+   });
+   readers[def.key]=()=>current?.src?{src:current.src,alt:alt.value}:undefined;input.id=id;box.append(label,img,input,alt);return box;
+  }
+  if(def.type==='product'){input=document.createElement('select');A.products.forEach(p=>input.append(new Option(p.name,p.id)));input.value=value;}
+  else if(def.long){input=document.createElement('textarea');input.rows=3;input.value=value??'';}
+  else{input=document.createElement('input');input.type=def.type==='boolean'?'checkbox':def.type||'text';if(def.type==='boolean')input.checked=value!==false;else input.value=value??'';}
+  if(def.max&&def.type!=='product'&&def.type!=='color')input.maxLength=def.max;
+  input.required=!!def.required;input.id=id;readers[def.key]=()=>def.type==='boolean'?input.checked:input.value;
+  if(def.type==='boolean'){label.className='check-label';label.prepend(input);box.append(label);}else box.append(label,input);
+  return box;
+ }
+ function categoryRow(category={}){
+  const row=document.createElement('div'),name=document.createElement('input'),description=document.createElement('input'),remove=document.createElement('button');
+  row.className='category-row';row.dataset.slug=category.slug||'';name.value=category.name||'';name.maxLength=50;name.required=true;name.placeholder='Collection name';name.setAttribute('aria-label','Collection name');
+  description.value=category.description||'';description.maxLength=120;description.placeholder='Short description';description.setAttribute('aria-label','Collection description');
+  remove.type='button';remove.className='text-button';remove.textContent='Remove';remove.addEventListener('click',()=>row.remove());row.append(name,description,remove);$('#category-rows').append(row);return name;
+ }
+ $('#add-category').addEventListener('click',()=>categoryRow().focus());
+ let settingsDirty=false;$('#settings-form').addEventListener('input',()=>settingsDirty=true);$('#settings-form').addEventListener('click',e=>{if(e.target.closest('.category-row button'))settingsDirty=true;});
+ async function loadSettings(keepEdits=false){
+  if(keepEdits&&settingsDirty)return;
+  const data=await call('/settings');readers={};categories=data.categories;renderCategoryOptions();
+  $('#settings-groups').replaceChildren(...data.groups.map(group=>{const section=document.createElement('section'),heading=document.createElement('h2');heading.textContent=group.title;section.append(heading);if(group.note){const note=document.createElement('p');note.className='small';note.textContent=group.note;section.append(note);}section.append(...group.fields.map(def=>field(def,data.values[def.key]??(def.type==='products'?[]:undefined))));return section;}));
+  $('#category-rows').replaceChildren();categories.forEach(categoryRow);settingsDirty=false;
+ }
+ $('#settings-form').addEventListener('submit',async e=>{
+  e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;report('Saving store details…');
+  try{
+   const values=Object.fromEntries(Object.entries(readers).map(([key,read])=>[key,read()]));
+   await call('/settings',{method:'PUT',body:JSON.stringify({values,categories:[...document.querySelectorAll('.category-row')].map(row=>({slug:row.dataset.slug,name:row.children[0].value,description:row.children[1].value}))})});
+   await A.refreshProducts();await loadSettings();renderOptions();newProduct();report('Store details saved. Refresh a store page to see your changes.');
+  }catch(error){report(error.message);}finally{button.disabled=false;$('#admin-status').scrollIntoView({block:'center'});}
  });
  function renderRecords(node,records,type){
   node.replaceChildren();if(!records.length){node.textContent='Nothing here yet.';return;}
@@ -67,8 +131,8 @@
  $('#refresh-records').addEventListener('click',async()=>{try{await records();report('Enquiries and requests refreshed.');}catch(e){report(e.message);}});
  $('#login-form').addEventListener('submit',async e=>{
   e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;report('Signing in…');
-  try{const data=await A.request('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#password').value})});token=data.token;$('#password').value='';await A.refreshProducts();renderOptions();newProduct();await records();$('#login-form').hidden=true;$('#admin-panel').hidden=false;$('#logout').hidden=false;report('Signed in. Choose a product to manage its photographs and details.');}catch(e){report(e.message);}finally{button.disabled=false;}
+  try{const data=await A.request('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#password').value})});token=data.token;$('#password').value='';await A.refreshProducts();await loadSettings();renderOptions();newProduct();await records();showTab('products');$('#login-form').hidden=true;$('#admin-panel').hidden=false;$('#logout').hidden=false;report('Signed in. Choose a product to manage its photographs and details.');}catch(e){report(e.message);}finally{button.disabled=false;}
  });
- window.readyForm($('#login-form'));window.readyForm($('#product-form'));
- $('#logout').addEventListener('click',async()=>{try{await call('/logout',{method:'POST'});}catch{}token='';images=[];$('#admin-gallery').replaceChildren();$('#admin-orders').replaceChildren();$('#admin-enquiries').replaceChildren();$('#admin-panel').hidden=true;$('#logout').hidden=true;$('#login-form').hidden=false;report('Signed out.');});
+ window.readyForm($('#login-form'));window.readyForm($('#product-form'));window.readyForm($('#settings-form'));
+ $('#logout').addEventListener('click',async()=>{try{await call('/logout',{method:'POST'});}catch{}token='';images=[];$('#admin-gallery').replaceChildren();$('#settings-groups').replaceChildren();settingsDirty=false;$('#admin-orders').replaceChildren();$('#admin-enquiries').replaceChildren();$('#admin-panel').hidden=true;$('#logout').hidden=true;$('#login-form').hidden=false;report('Signed out.');});
 })().catch(error=>{const status=document.querySelector('#admin-status');if(status)status.textContent=error.message;});

@@ -7,6 +7,7 @@ const crypto=require('node:crypto');
 const store=require('./store');
 const customers=require('./customers');
 const {variants}=require('./images');
+const settings=require('./settings');
 const sharp=require('sharp');
 const app=express();
 const publicDir=path.join(__dirname,'../public');
@@ -29,11 +30,12 @@ app.use((req,res,next)=>{
   }catch{return res.status(403).json({message:'Invalid request origin.'});}
  }
  const allowedOrigin=process.env.SITE_ORIGIN;
- if(allowedOrigin&&req.headers.origin===allowedOrigin){res.set('Access-Control-Allow-Origin',allowedOrigin);res.set('Vary','Origin');res.set('Access-Control-Allow-Credentials','true');res.set('Access-Control-Allow-Headers','Content-Type, Authorization, X-CSRF-Token');res.set('Access-Control-Allow-Methods','GET, POST, PUT, OPTIONS');}
+ if(allowedOrigin&&req.headers.origin===allowedOrigin){res.set('Access-Control-Allow-Origin',allowedOrigin);res.set('Vary','Origin');res.set('Access-Control-Allow-Credentials','true');res.set('Access-Control-Allow-Headers','Content-Type, Authorization, X-CSRF-Token');res.set('Access-Control-Allow-Methods','GET, POST, PUT, DELETE, OPTIONS');}
  if(req.method==='OPTIONS')return res.sendStatus(204);
  next();
 });
 app.use('/api/admin/uploads',admin,express.json({limit:'26mb'}));
+app.use('/api/admin/settings',admin,express.json({limit:'256kb'}));
 app.use(express.json({limit:'32kb'}));
 function text(value,label,max,min=1){if(typeof value!=='string'||value.trim().length<min||value.trim().length>max)throw fail(`Please enter a valid ${label}.`);return value.trim();}
 function email(value){const s=text(value,'email address',254);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))throw fail('Please enter a valid email address.');return s;}
@@ -97,14 +99,32 @@ app.post('/api/admin/uploads',admin,wrap(async(req,res)=>{
 app.put('/api/admin/products/:id',admin,wrap(async(req,res)=>{
  const b=req.body||{},id=text(req.params.id,'product ID',80),category=text(b.category,'category',50);
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))throw fail('Use lowercase letters, numbers and hyphens for product IDs.');
- const config=JSON.parse(await fs.readFile(path.join(publicDir,'store.config.json'),'utf8'));
+ const config=await settings.read();
  if(!config.categories.some(c=>c.name===category))throw fail('Choose a valid category.');
  if(!Number.isSafeInteger(b.price)||b.price<1||b.price>1000000||!Number.isInteger(b.stock)||b.stock<0||b.stock>10000)throw fail('Enter a whole-rupee price and valid stock quantity.');
  if(!Array.isArray(b.images)||b.images.length<1||b.images.length>12)throw fail('A product needs between one and twelve photographs.');
- const images=[];for(const image of b.images){const src=text(image.src,'image path',250);if(!/^images\/[a-zA-Z0-9_/-]+\.(png|jpg|jpeg|webp)$/.test(src)||src.includes('..'))throw fail('Invalid image path.');await fs.access(path.join(publicDir,src)).catch(()=>{throw fail('An image file is missing. Upload it again.');});images.push({src,alt:text(image.alt||b.name,'image description',200),label:text(image.label||'View','image label',40)});}
- const product={id,name:text(b.name,'product name',100),category,price:b.price,stock:b.stock,description:text(b.description,'description',2000),images};
+ const images=[];for(const image of b.images){const {src,alt}=await settings.checkImage(image,b.name);images.push({src,alt,label:text(image.label||'View','image label',40)});}
+ const details={};for(const [key,label,max] of [['fabric','fabric',200],['length','length',100],['blouse','blouse piece',200],['care','care instructions',1000]]){const value=text(b.details?.[key]??'',label,max,0);if(value)details[key]=value;}
+ const product={id,name:text(b.name,'product name',100),category,price:b.price,stock:b.stock,description:text(b.description,'description',2000),details,images};
  const seed=await catalogueRecords();await store.update('products',seed,list=>{const i=list.findIndex(p=>p.id===id);if(i<0)list.push(product);else list[i]=product;return list;});res.json({ok:true,product});
 }));
+app.delete('/api/admin/products/:id',admin,wrap(async(req,res)=>{
+ const seed=await catalogueRecords();
+ await store.update('products',seed,list=>{if(!list.some(p=>p.id===req.params.id))throw fail('Product not found.',404);return list.filter(p=>p.id!==req.params.id);});
+ res.json({ok:true});
+}));
+app.get('/api/admin/settings',admin,wrap(async(req,res)=>{
+ const config=await settings.publicConfig();
+ res.json({groups:settings.groups,values:Object.fromEntries(settings.fields.map(field=>[field.key,settings.get(config,field.key)])),categories:config.categories});
+}));
+app.put('/api/admin/settings',admin,wrap(async(req,res)=>{
+ const catalogue=await catalogueRecords(),values=await settings.validate(req.body?.values,catalogue);
+ const current=(await settings.read()).categories,{categories,renames}=settings.validateCategories(req.body.categories,current,catalogue);
+ if(renames.size)await store.update('products',catalogue,list=>list.map(p=>renames.has(p.category)?{...p,category:renames.get(p.category)}:p));
+ await store.update('settings',{values:{}},saved=>({values:{...saved.values,...values},categories}));
+ res.json({ok:true});
+}));
+app.get('/store.config.json',wrap(async(req,res)=>res.set('Cache-Control','no-cache').json(await settings.publicConfig())));
 app.use('/images/optimized',express.static(path.join(publicDir,'images/optimized'),{immutable:true,maxAge:'1y'}));
 app.use(express.static(publicDir,{index:'index.html',dotfiles:'deny'}));
 app.use('/api',(req,res)=>res.status(404).json({message:'API endpoint not found.'}));

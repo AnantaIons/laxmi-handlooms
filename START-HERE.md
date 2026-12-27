@@ -82,8 +82,16 @@ Proxy hosting: configure TRUST_PROXY using the real proxy addresses; see CONFIGU
 
 ## Free trial on GitHub Pages
 
-GitHub Pages hosts static files only, so it cannot run the backend. `npm run build:preview` inside backend exports a browse-only copy to `dist`: catalogue, search, filters, galleries and the bag work; customer accounts, the owner panel, enquiries and order requests are switched off and nothing a visitor types is sent. The copy asks search engines not to list it and always uses the products in public/products.seed.json, not owner-panel edits.
+GitHub Pages hosts static files only, so it cannot run the backend. `npm run build:preview` inside backend exports a browse-only copy to `dist`: catalogue, search, filters, galleries and the bag work; customer accounts, the owner panel, enquiries and order requests are switched off and nothing a visitor types is sent. The copy asks search engines not to list it and uses public/products.seed.json and public/store.config.json.
+
+To show your admin-panel products, photographs and store details in the trial, run `npm run sync:trial` inside backend, then commit and push. It copies only the catalogue and store details, never customers, orders or enquiries.
 
 `.github/workflows/pages.yml` tests, builds and publishes the preview on every push to main. In the GitHub repository choose Settings → Pages → Source: GitHub Actions once. The address is `https://<account>.github.io/<repository>/`; no domain is needed.
 
-backend/.env, backend/data and public/images/uploads are listed in .gitignore because they hold your password, customer records and your own photographs. Never add them to GitHub; back them up separately.
+backend/.env and backend/data are listed in .gitignore because they hold your password and customer records. Never add them to GitHub; back them up separately. Uploaded photographs in public/images/uploads are included, because every visitor can already see them.
+
+## Managing the whole store from the owner panel (2.2)
+
+Open /admin.html and sign in. **Sarees**: add, edit or delete sarees, photographs, price, stock, fabric, length, blouse piece and care. **Store details**: store name, announcement, contact details, home page, shop page, Our Story text and photograph, delivery text, colours and collections. **Orders & enquiries**: customer requests.
+
+Store details are saved in backend/data/settings.json and take priority over public/store.config.json, which now only supplies the starting values. Include backend/data and public/images/uploads in your backups.

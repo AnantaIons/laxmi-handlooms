@@ -3,7 +3,6 @@
 .env.*
 !.env.example
 backend/data/
-public/images/uploads/
 
 node_modules/
 dist/

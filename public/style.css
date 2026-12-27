@@ -31,3 +31,13 @@ fieldset[data-form-fields]{border:0;margin:0;padding:0;min-width:0}
 @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:clamp(40px,5.7vw,58px)}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:20px}.hero-visual{max-width:360px}.hero-visual img{max-height:420px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.product-image-link{max-height:300px}.product-layout,.account-grid{grid-template-columns:1fr;gap:24px}.main-product-image{max-height:460px;max-height:60svh}.thumbnail{width:68px}.thumbnail img{height:72px}.category-card img{max-height:200px}.product-info h3{font-size:20px}}
 @media(max-width:360px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-info h3{font-size:18px}.product-view{font-size:10px}}
+
+/* Owner panel: sections and store details. */
+.multiline{white-space:pre-line}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}.admin-tabs [aria-pressed=true]{background:var(--accent);color:#fff}
+#settings-groups section{margin-bottom:36px;padding-bottom:12px;border-bottom:1px solid var(--border)}#settings-form h2{font-size:28px}
+#settings-form input[type=color]{width:90px;padding:4px}#settings-form input[type=checkbox]{width:20px;min-height:20px;flex:0 0 20px}
+.settings-photo{display:block;width:140px;height:190px;object-fit:cover;margin-bottom:10px}.settings-photo~input{margin-bottom:8px}
+.choice-list{border:1px solid var(--border);max-height:260px;overflow:auto;padding:4px 16px 16px;margin:0}.choice-list legend{font-size:12px;font-weight:600}.choice-list .check-label{margin-top:10px}
+.category-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:12px;margin-bottom:12px}
+@media(max-width:700px){.category-row{grid-template-columns:1fr;padding-bottom:12px;border-bottom:1px solid var(--border)}}

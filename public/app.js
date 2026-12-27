@@ -86,9 +86,11 @@ window.AtelierReady = (async () => {
  }
  function fillGrid(node,items){node.replaceChildren(...items.map(card));}
  updateCount();window.addEventListener('storage',event=>{if(event.key==='saree-cart'||event.key===null){updateCount();if(page==='cart')renderBag();}});
+ if(page==='about'&&config.content.aboutImage?.src)setImage($('#about-image'),config.content.aboutImage,'(max-width:700px) 90vw, 480px');
  if(page==='home'){
+  $('#hero-footnote').textContent=config.categories.map(c=>c.name).join(' · ');
   const hero=products.find(p=>p.id===config.homepage.heroProductId)||products[0];
-  if(hero){setImage($('#hero-image'),hero.images[0],'(max-width: 700px) 90vw, 480px');$('#hero-link').href='product.html?id='+encodeURIComponent(hero.id);}
+  if(hero){setImage($('#hero-image'),hero.images[0],'(max-width: 700px) 90vw, 480px');$('#hero-link').href='product.html?id='+encodeURIComponent(hero.id);if(!config.homepage.heroCaption)$('.hero-caption').textContent=hero.name;}
   $('#category-section').hidden=config.homepage.showCategories===false;
   $('#featured-section').hidden=config.homepage.showFeatured===false;
   const categories=$('#category-grid');
@@ -118,8 +120,10 @@ window.AtelierReady = (async () => {
   if(!p){$('#product-error').textContent='This saree could not be found. Please return to the collection.';$('#product-error').hidden=false;}
   else{
    document.title=`${p.name} | ${config.brand.name}`;
-   $('#product-name').textContent=p.name;$('#product-category').textContent=p.category;$('#product-description').textContent=p.description;$('#product-about').textContent=p.description;$('#product-price').textContent=money(p.price);$('#product-stock').textContent=p.stock>0?`${p.stock} available in the demo catalogue`:'Currently unavailable';
+   $('#product-name').textContent=p.name;$('#product-category').textContent=p.category;$('#product-description').textContent=p.description;$('#product-about').textContent=p.description;$('#product-price').textContent=money(p.price);$('#product-stock').textContent=p.stock>0?`${p.stock} available`:'Currently unavailable';
    $('#enquiry-link').href='contact.html?product='+encodeURIComponent(p.name);$('#product-quantity').max=Math.min(p.stock,99);$('#add-to-bag').disabled=p.stock<1;
+   const specs=[['Fabric','fabric'],['Length','length'],['Blouse piece','blouse'],['Care','care']].filter(([,key])=>p.details?.[key]);
+   $('#product-specs').replaceChildren(...(specs.length?specs.map(([label,key])=>{const line=document.createElement('p'),name=document.createElement('strong');name.textContent=label+': ';line.className='multiline';line.append(name,p.details[key]);return line;}):[Object.assign(document.createElement('p'),{className:'multiline',textContent:config.content.careText||''})]));
    let index=0;const thumbs=$('#gallery-thumbnails');
    function show(i){index=(i+p.images.length)%p.images.length;const image=p.images[index];setImage($('#product-image'),image,'(max-width: 700px) 90vw, 440px');$('#photo-counter').textContent=`${image.label} · ${index+1} / ${p.images.length}`;thumbs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)));}
    p.images.forEach((image,i)=>{const b=document.createElement('button');b.type='button';b.className='thumbnail';b.setAttribute('aria-label','Show '+image.label);b.innerHTML=`<img ${imageAttrs(image,'96px')} alt="" width="1024" height="1536" loading="lazy"><span>${esc(image.label)}</span>`;b.addEventListener('click',()=>show(i));thumbs.append(b);});

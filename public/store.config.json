@@ -43,7 +43,8 @@
     ],
     "featuredTitle": "The pieces you’ll come back to.",
     "showCategories": true,
-    "showFeatured": true
+    "showFeatured": true,
+    "categoriesTitle": "Five collections. Endless possibilities."
   },
   "categories": [
     {
@@ -107,6 +108,18 @@
     "aboutText": "A saree holds more than colour and pattern. It carries memories, personal style, and the joy of dressing for yourself. Laxmi Handlooms and Sarees is a boutique concept celebrating that connection, from everyday cotton to occasion-inspired drapes.",
     "contactTitle": "A conversation starts here.",
     "contactText": "Choosing a saree should feel personal. Ask us about a design, a detail, or something you have in mind.",
-    "footerText": "Beautiful drapes. Meaningful moments."
+    "footerText": "Beautiful drapes. Meaningful moments.",
+    "storyTitle": "For ordinary Tuesdays.\nAnd unforgettable evenings.",
+    "storyText": "A saree can be a quiet expression or a beautiful celebration. Find the one that feels like you.",
+    "shopTitle": "A drape for every you.",
+    "shopText": "Explore the collections, each with its own expression of colour and detail.",
+    "aboutHeading": "Made personal.",
+    "aboutBody": "Explore the collections at your pace. Look closer at the details, compare your favourites, and ask us anything before choosing your next drape.",
+    "aboutImage": {
+      "src": "images/linen-1/detail.png",
+      "alt": "Linen-inspired saree texture and terracotta border"
+    },
+    "careText": "This is a demo catalogue. Confirm actual fabric composition, dimensions, blouse inclusion, and care instructions with the store before purchasing.",
+    "deliveryText": "Shipping, taxes, delivery times, and return eligibility must be confirmed by the store before accepting an order. No online payment is collected in this version."
   }
 }

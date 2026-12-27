@@ -51,6 +51,20 @@ test('boutique API and asset integration',async t=>{
    const product=(await request('/api/products/chanderi-2')).data.product;
    const updated=await request('/api/admin/products/chanderi-2','PUT',{...product,price:3200,stock:4},true);assert.equal(updated.status,200);assert.equal((await request('/api/products/chanderi-2')).data.product.price,3200);
    assert.equal((await request('/api/admin/products/chanderi-2','PUT',{...product,images:[{src:'images/../secret.png',alt:'Test',label:'Front'}]},true)).status,400);
+   const detailed=await request('/api/admin/products/chanderi-2','PUT',{...product,details:{fabric:'Silk cotton',length:' ',other:'x'}},true);assert.deepEqual(detailed.data.product.details,{fabric:'Silk cotton'});
+   assert.equal((await request('/api/admin/products/chanderi-6','DELETE')).status,401);
+   assert.equal((await request('/api/admin/products/chanderi-6','DELETE',null,true)).status,200);assert.equal((await request('/api/products/chanderi-6')).status,404);assert.equal((await request('/api/admin/products/chanderi-6','DELETE',null,true)).status,404);
+   assert.equal((await request('/api/admin/settings')).status,401);
+   const {values,categories}=(await request('/api/admin/settings','GET',null,true)).data,save=(v,c=categories)=>request('/api/admin/settings','PUT',{values:v,categories:c},true);
+   assert.ok(Object.values(values).every(v=>v!==undefined),'every setting has a default');
+   assert.equal((await save({'theme.accent':'red'})).status,400);assert.equal((await save({'contact.whatsapp':'call me'})).status,400);
+   assert.equal((await save({'content.aboutImage':{src:'images/../secret.png'}})).status,400);
+   assert.equal((await save({},categories.slice(1))).status,409);
+   const changed=categories.map(c=>c.slug==='linen'?{...c,name:'Pure Linen'}:c).concat({name:'Kota Doria',description:'New'});
+   assert.equal((await save({...values,'brand.name':'New Name','contact.whatsapp':'+91 99999 99999','homepage.featuredIds':['linen-1','gone']},changed)).status,200);
+   const config=(await request('/store.config.json')).data;assert.equal(config.brand.name,'New Name');assert.deepEqual(config.homepage.featuredIds,['linen-1']);assert.equal(config.categories.at(-1).slug,'kota-doria');assert.ok(config.content.aboutImage.sizes.length);assert.equal(config.commerce.currency,'INR');
+   assert.equal((await request('/api/products/linen-1')).data.product.category,'Pure Linen');
+   assert.equal((await request('/api/admin/settings','PUT',{values:{},categories:changed})).status,401);
    await request('/api/admin/logout','POST',null,true);assert.equal((await request('/api/admin/records','GET',null,true)).status,401);
   });
   await t.test('a missing photograph does not take the catalogue offline',async()=>{
@@ -64,7 +78,8 @@ test('boutique API and asset integration',async t=>{
    const {variants}=require('../images'),src='images/chanderi-1/front.png',file=path.join(__dirname,'../../public',src);
    const stat=await fs.stat(file),before=await variants(src);
    try{await fs.utimes(file,new Date(),new Date(stat.mtimeMs-86400000));assert.deepEqual(await variants(src),before);}finally{await fs.utimes(file,stat.atime,stat.mtime);}
-   for(const page of ['index.html','about.html']){const html=await (await fetch(base+'/'+page)).text();for(const [photo] of html.matchAll(/images\/[^" ]+/g))assert.equal((await fetch(base+'/'+photo,{method:'HEAD'})).status,200,photo);}
+   for(const page of ['index.html','about.html','products.html','product.html','contact.html'])assert.doesNotMatch(await (await fetch(base+'/'+page)).text(),/images\//,page+' must not hard-code photographs');
+   assert.ok(before.sizes.length);
   });
   await t.test('unknown pages show the shop 404 page',async()=>{const r=await fetch(base+'/nope.html');assert.equal(r.status,404);assert.match(await r.text(),/slipped away/);});
  }finally{await new Promise(resolve=>server.close(resolve));for(const file of [uploadedPath,...uploadedSizes].filter(Boolean))await fs.rm(file,{force:true});await fs.rm(temp,{recursive:true,force:true});}
