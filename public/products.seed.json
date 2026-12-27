@@ -606,21 +606,22 @@
     "price": 6199,
     "stock": 10,
     "description": "Midnight navy with silver floral brocade and ornate silver pallu. A concept design from our Banarasi collection.",
+    "details": {},
     "images": [
       {
         "src": "images/banarasi-5/front.png",
-        "label": "Front",
-        "alt": "Banarasi 5 — front view"
+        "alt": "Banarasi 5 — front view",
+        "label": "Front"
       },
       {
         "src": "images/banarasi-5/back.png",
-        "label": "Back",
-        "alt": "Banarasi 5 — back view"
+        "alt": "Banarasi 5 — back view",
+        "label": "Back"
       },
       {
         "src": "images/banarasi-5/detail.png",
-        "label": "Pallu & border",
-        "alt": "Banarasi 5 — pallu & border view"
+        "alt": "Banarasi 5 — pallu & border view",
+        "label": "Pallu & border"
       }
     ]
   }
