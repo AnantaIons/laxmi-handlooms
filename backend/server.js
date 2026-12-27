@@ -97,15 +97,7 @@ app.post('/api/admin/uploads',admin,wrap(async(req,res)=>{
  for(const f of decoded){await fs.writeFile(path.join(publicDir,'images/uploads',f.name),f.bytes);const src='images/uploads/'+f.name;images.push({src,alt:'Product photograph',label:'View '+(images.length+1),...await variants(src)});}res.status(201).json({images});
 }));
 app.put('/api/admin/products/:id',admin,wrap(async(req,res)=>{
- const b=req.body||{},id=text(req.params.id,'product ID',80),category=text(b.category,'category',50);
- if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))throw fail('Use lowercase letters, numbers and hyphens for product IDs.');
- const config=await settings.read();
- if(!config.categories.some(c=>c.name===category))throw fail('Choose a valid category.');
- if(!Number.isSafeInteger(b.price)||b.price<1||b.price>1000000||!Number.isInteger(b.stock)||b.stock<0||b.stock>10000)throw fail('Enter a whole-rupee price and valid stock quantity.');
- if(!Array.isArray(b.images)||b.images.length<1||b.images.length>12)throw fail('A product needs between one and twelve photographs.');
- const images=[];for(const image of b.images){const {src,alt}=await settings.checkImage(image,b.name);images.push({src,alt,label:text(image.label||'View','image label',40)});}
- const details={};for(const [key,label,max] of [['fabric','fabric',200],['length','length',100],['blouse','blouse piece',200],['care','care instructions',1000]]){const value=text(b.details?.[key]??'',label,max,0);if(value)details[key]=value;}
- const product={id,name:text(b.name,'product name',100),category,price:b.price,stock:b.stock,description:text(b.description,'description',2000),details,images};
+ const product=await settings.validateProduct(req.params.id,req.body||{},(await settings.read()).categories),id=product.id;
  const seed=await catalogueRecords();await store.update('products',seed,list=>{const i=list.findIndex(p=>p.id===id);if(i<0)list.push(product);else list[i]=product;return list;});res.json({ok:true,product});
 }));
 app.delete('/api/admin/products/:id',admin,wrap(async(req,res)=>{

@@ -6,6 +6,7 @@ const os = require('node:os');
 
 test('customer accounts, privacy, session protection and proxy limits', async t => {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'atelier-accounts-'));
+  await require('./fixtures')(temp);
   process.env.DATA_DIR = temp;
   process.env.TRUST_PROXY = 'loopback';
   const app = require('../server');

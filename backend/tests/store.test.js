@@ -6,7 +6,7 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 test('boutique API and asset integration',async t=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'saree-test-'));
- process.env.DATA_DIR=temp;process.env.ADMIN_PASSWORD=crypto.randomBytes(24).toString('hex');
+ await require('./fixtures')(temp);process.env.DATA_DIR=temp;process.env.ADMIN_PASSWORD=crypto.randomBytes(24).toString('hex');
  const app=require('../server');const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
  const base='http://127.0.0.1:'+server.address().port;let token,uploadedPath,uploadedSizes=[];
  async function request(route,method='GET',body,auth=false){const r=await fetch(base+route,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});return{status:r.status,data:await r.json()};}

@@ -3,12 +3,38 @@
  const A=await window.AtelierReady,$=s=>document.querySelector(s);
  let token='',images=[],editing=false;
  const status=$('#admin-status');
- async function call(route,options={}){return A.request('/api/admin'+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});}
+ // On GitHub Pages the same panel saves to the repository instead of the shop's own server.
+ const online=A.preview?createGitHubAdmin({repository:A.config.deployment.repository,branch:A.config.deployment.branch,rules:SettingsRules,fetch:(...args)=>fetch(...args),processImage:processPhoto}):null;
+ if(online){
+  const published=new Map(A.products.flatMap(p=>p.images).concat(A.config.content.aboutImage||[]).map(i=>[i.original,i]));
+  const withSizes=image=>{if(!image?.src)return image;const preview=online.preview(image.src),live=published.get(image.src);return {...image,sizes:preview?[{src:preview,width:800}]:live?.sizes||[{src:`https://raw.githubusercontent.com/${A.config.deployment.repository}/${A.config.deployment.branch}/public/${image.src}`,width:800}]};};
+  A.refreshProducts=async()=>A.products=online.products().map(p=>({...p,images:p.images.map(withSizes)}));
+  A.request=(route,options)=>online.call(route.replace('/api/admin',''),options);
+  A.dress=result=>{if(result.images)result.images=result.images.map(withSizes);if(result.values)result.values['content.aboutImage']=withSizes(result.values['content.aboutImage']);return result;};
+  document.querySelector('[data-tab=records]').hidden=true;
+ }
+ const saved=online?'The live shop updates in about two minutes.':'Refresh a store page to see your changes.';
+ async function call(route,options={}){const result=await A.request('/api/admin'+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});return A.dress?A.dress(result):result;}
  function report(message){status.textContent=message;}
  function renderOptions(selected=''){
   const select=$('#admin-product');select.replaceChildren(new Option('Choose a saree',''));
-  A.products.forEach(p=>select.append(new Option(p.name,p.id)));select.value=selected;
+  A.products.forEach(p=>select.append(new Option(p.name,p.id)));select.value=selected;renderCatalogue();
  }
+ function edit(id){$('#admin-product').value=id;$('#admin-product').dispatchEvent(new Event('change'));$('#admin-editor').scrollIntoView();$('#edit-name').focus({preventScroll:true});}
+ function renderCatalogue(){
+  const query=$('#admin-search').value.trim().toLocaleLowerCase(),list=A.products.filter(p=>`${p.name} ${p.id} ${p.category} ${p.description}`.toLocaleLowerCase().includes(query));
+  $('#admin-count').textContent=`${list.length} of ${A.products.length} sarees · ${A.products.filter(p=>p.stock<1).length} out of stock`;
+  $('#admin-catalogue').replaceChildren(...list.map(p=>{
+   const card=document.createElement('article'),photos=document.createElement('div'),title=document.createElement('h3'),facts=document.createElement('p'),description=document.createElement('p'),button=document.createElement('button');
+   card.className='admin-card';photos.className='admin-card-photos';
+   p.images.forEach(image=>{const img=document.createElement('img');img.loading='lazy';A.setImage(img,image,'100px');img.title=image.label;photos.append(img);});
+   title.textContent=p.name;facts.className='admin-card-facts';facts.textContent=`${p.category} · ${A.money(p.price)} · ${p.stock>0?p.stock+' in stock':'Out of stock'}`;
+   description.className='small';description.textContent=[p.description,p.details?.fabric&&'Fabric: '+p.details.fabric,p.details?.length&&'Length: '+p.details.length,p.details?.blouse&&'Blouse: '+p.details.blouse,p.details?.care&&'Care: '+p.details.care].filter(Boolean).join(' · ');
+   button.type='button';button.className='button secondary';button.textContent='Edit photos & details';button.setAttribute('aria-label','Edit '+p.name);button.addEventListener('click',()=>edit(p.id));
+   card.append(photos,title,facts,description,button);return card;
+  }));
+ }
+ $('#admin-search').addEventListener('input',renderCatalogue);
  let categories=A.config.categories;
  function renderCategoryOptions(){$('#edit-category').replaceChildren(...categories.map(c=>new Option(c.name,c.name)));}
  renderCategoryOptions();
@@ -27,7 +53,13 @@
    const up=document.createElement('button');up.type='button';up.className='plain-button';up.textContent='←';up.setAttribute('aria-label','Move photograph earlier');up.disabled=index===0;up.addEventListener('click',()=>{[images[index-1],images[index]]=[images[index],images[index-1]];renderGallery();});
    const down=document.createElement('button');down.type='button';down.className='plain-button';down.textContent='→';down.setAttribute('aria-label','Move photograph later');down.disabled=index===images.length-1;down.addEventListener('click',()=>{[images[index+1],images[index]]=[images[index],images[index+1]];renderGallery();});
    const remove=document.createElement('button');remove.type='button';remove.className='text-button';remove.textContent='Remove';remove.addEventListener('click',()=>{images.splice(index,1);renderGallery();});
-   box.append(img,note,label,alt,main,up,down,remove);grid.append(box);
+   const replace=document.createElement('label'),file=document.createElement('input');replace.className='text-button replace-photo';replace.textContent='Replace';file.type='file';file.accept='image/png,image/jpeg,image/webp';file.setAttribute('aria-label',`Replace image ${index+1}`);replace.append(file);
+   file.addEventListener('change',async()=>{
+    const chosen=file.files[0];if(!chosen)return;if(chosen.size>3*1024*1024){report('Each photograph must be smaller than 3 MB.');file.value='';return;}
+    file.disabled=true;report('Uploading photograph…');
+    try{const result=await call('/uploads',{method:'POST',body:JSON.stringify({files:[{data:await readFile(chosen)}]})}),at=images.indexOf(photo);if(at>=0){images[at]={...result.images[0],label:photo.label,alt:photo.alt};renderGallery();report('Photograph replaced. Save the product to use it.');}}catch(e){report(e.message);file.disabled=false;file.value='';}
+   });
+   box.append(img,note,label,alt,main,up,down,replace,remove);grid.append(box);
   });
  }
  function newProduct(){
@@ -35,7 +67,7 @@
   const first=categories[0];$('#edit-category').value=first.name;$('#edit-stock').value=10;renderGallery();suggestId();
  }
  function suggestId(){if(editing)return;const category=categories.find(c=>c.name===$('#edit-category').value);let n=1;while(A.products.some(p=>p.id===`${category.slug}-${n}`))n++;$('#edit-id').value=`${category.slug}-${n}`;$('#edit-name').value=`${category.name} ${n}`;}
- $('#edit-category').addEventListener('change',suggestId);$('#new-product').addEventListener('click',newProduct);
+ $('#edit-category').addEventListener('change',suggestId);$('#new-product').addEventListener('click',()=>{newProduct();$('#edit-name').focus();});
  $('#admin-product').addEventListener('change',()=>{
   const p=A.products.find(p=>p.id===$('#admin-product').value);if(!p){newProduct();return;}
   editing=true;$('#editor-title').textContent='Edit '+p.name;$('#edit-id').value=p.id;$('#edit-id').disabled=true;$('#edit-name').value=p.name;$('#edit-category').value=p.category;$('#edit-price').value=p.price;$('#edit-stock').value=p.stock;$('#edit-description').value=p.description;detailKeys.forEach(k=>$('#edit-'+k).value=p.details?.[k]||'');$('#delete-product').hidden=false;$('#upload-images').value='';images=p.images.map(i=>({...i}));renderGallery();
@@ -56,13 +88,13 @@
   const id=$('#edit-id').value.trim();
   if(!editing&&A.products.some(p=>p.id===id)){report('That product ID already exists. Choose it in the edit list or use another ID.');return;}
   button.disabled=true;report('Saving product…');
-  try{await call('/products/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({name:$('#edit-name').value,category:$('#edit-category').value,price:Number($('#edit-price').value),stock:Number($('#edit-stock').value),description:$('#edit-description').value,details:Object.fromEntries(detailKeys.map(k=>[k,$('#edit-'+k).value])),images})});await A.refreshProducts();renderOptions(id);await loadSettings(true);editing=true;$('#delete-product').hidden=false;$('#edit-id').disabled=true;$('#editor-title').textContent='Edit '+$('#edit-name').value;report('Product saved. Refresh a store page to see your changes.');}catch(error){report(error.message);}finally{button.disabled=false;}
+  try{await call('/products/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({name:$('#edit-name').value,category:$('#edit-category').value,price:Number($('#edit-price').value),stock:Number($('#edit-stock').value),description:$('#edit-description').value,details:Object.fromEntries(detailKeys.map(k=>[k,$('#edit-'+k).value])),images})});await A.refreshProducts();renderOptions(id);await loadSettings(true);editing=true;$('#delete-product').hidden=false;$('#edit-id').disabled=true;$('#editor-title').textContent='Edit '+$('#edit-name').value;report('Product saved. '+saved);}catch(error){report(error.message);}finally{button.disabled=false;}
  });
  $('#delete-product').addEventListener('click',async()=>{
   const id=$('#edit-id').value,button=$('#delete-product');
   if(!editing||!confirm(`Delete ${$('#edit-name').value} from the shop? This cannot be undone. To hide it from sale instead, set its stock to 0.`))return;
   button.disabled=true;
-  try{await call('/products/'+encodeURIComponent(id),{method:'DELETE'});await A.refreshProducts();renderOptions();await loadSettings(true);newProduct();report('Saree deleted.');}catch(e){report(e.message);}finally{button.disabled=false;}
+  try{await call('/products/'+encodeURIComponent(id),{method:'DELETE'});await A.refreshProducts();renderOptions();await loadSettings(true);newProduct();report('Saree deleted.'+(online?' '+saved:''));}catch(e){report(e.message);}finally{button.disabled=false;}
  });
  // The store details form is built from the list the server sends, so both always agree.
  let readers={};
@@ -114,7 +146,7 @@
   try{
    const values=Object.fromEntries(Object.entries(readers).map(([key,read])=>[key,read()]));
    await call('/settings',{method:'PUT',body:JSON.stringify({values,categories:[...document.querySelectorAll('.category-row')].map(row=>({slug:row.dataset.slug,name:row.children[0].value,description:row.children[1].value}))})});
-   await A.refreshProducts();await loadSettings();renderOptions();newProduct();report('Store details saved. Refresh a store page to see your changes.');
+   await A.refreshProducts();await loadSettings();renderOptions();newProduct();report('Store details saved. '+saved);
   }catch(error){report(error.message);}finally{button.disabled=false;$('#admin-status').scrollIntoView({block:'center'});}
  });
  function renderRecords(node,records,type){
@@ -131,8 +163,8 @@
  $('#refresh-records').addEventListener('click',async()=>{try{await records();report('Enquiries and requests refreshed.');}catch(e){report(e.message);}});
  $('#login-form').addEventListener('submit',async e=>{
   e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;report('Signing in…');
-  try{const data=await A.request('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#password').value})});token=data.token;$('#password').value='';await A.refreshProducts();await loadSettings();renderOptions();newProduct();await records();showTab('products');$('#login-form').hidden=true;$('#admin-panel').hidden=false;$('#logout').hidden=false;report('Signed in. Choose a product to manage its photographs and details.');}catch(e){report(e.message);}finally{button.disabled=false;}
+  try{const data=await A.request('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#password').value})});token=data.token;$('#password').value='';await A.refreshProducts();await loadSettings();renderOptions();newProduct();await records();showTab('products');$('#login-form').hidden=true;$('#admin-panel').hidden=false;$('#logout').hidden=false;report('Signed in. All your sarees are listed below.');}catch(e){report(e.message);}finally{button.disabled=false;}
  });
  window.readyForm($('#login-form'));window.readyForm($('#product-form'));window.readyForm($('#settings-form'));
- $('#logout').addEventListener('click',async()=>{try{await call('/logout',{method:'POST'});}catch{}token='';images=[];$('#admin-gallery').replaceChildren();$('#settings-groups').replaceChildren();settingsDirty=false;$('#admin-orders').replaceChildren();$('#admin-enquiries').replaceChildren();$('#admin-panel').hidden=true;$('#logout').hidden=true;$('#login-form').hidden=false;report('Signed out.');});
+ $('#logout').addEventListener('click',async()=>{try{await call('/logout',{method:'POST'});}catch{}token='';images=[];$('#admin-gallery').replaceChildren();$('#admin-catalogue').replaceChildren();$('#admin-search').value='';$('#settings-groups').replaceChildren();settingsDirty=false;$('#admin-orders').replaceChildren();$('#admin-enquiries').replaceChildren();$('#admin-panel').hidden=true;$('#logout').hidden=true;$('#login-form').hidden=false;report('Signed out.');});
 })().catch(error=>{const status=document.querySelector('#admin-status');if(status)status.textContent=error.message;});

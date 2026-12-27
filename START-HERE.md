@@ -82,7 +82,7 @@ Proxy hosting: configure TRUST_PROXY using the real proxy addresses; see CONFIGU
 
 ## Free trial on GitHub Pages
 
-GitHub Pages hosts static files only, so it cannot run the backend. `npm run build:preview` inside backend exports a browse-only copy to `dist`: catalogue, search, filters, galleries and the bag work; customer accounts, the owner panel, enquiries and order requests are switched off and nothing a visitor types is sent. The copy asks search engines not to list it and uses public/products.seed.json and public/store.config.json.
+GitHub Pages hosts static files only, so it cannot run the backend. `npm run build:preview` inside backend exports a browse-only copy to `dist`: catalogue, search, filters, galleries and the bag work; customer accounts, enquiries and order requests are switched off and nothing a visitor types is sent. The copy asks search engines not to list it and uses public/products.seed.json and public/store.config.json.
 
 To show your admin-panel products, photographs and store details in the trial, run `npm run sync:trial` inside backend, then commit and push. It copies only the catalogue and store details, never customers, orders or enquiries.
 
@@ -99,3 +99,11 @@ Store details are saved in backend/data/settings.json and take priority over pub
 ## WhatsApp ordering
 
 Save your WhatsApp number in the owner panel under Store details → Contact details. "Order on WhatsApp" then appears in the bag and at checkout, and an enquiry button on each saree. It opens WhatsApp with the sarees, quantities and subtotal filled in; the customer presses send. These orders arrive in WhatsApp only: they are not saved in the owner panel, no stock is reserved and no payment is taken. Leave the number blank to hide the buttons. It also works in the GitHub Pages trial after `npm run sync:trial`.
+
+## Owner panel on the GitHub site
+
+Open https://anantaions.github.io/laxmi-handlooms/admin.html and sign in with a GitHub access key instead of ADMIN_PASSWORD. Create the key at https://github.com/settings/personal-access-tokens/new while signed in as the repository owner: Only select repositories → laxmi-handlooms; Repository permissions → Contents → Read and write; choose an expiry date. Give it no other permission. Treat it like a password: anyone holding it can change the shop and its code. Revoke it on GitHub if it is ever lost.
+
+Each save is a commit, so earlier versions can be recovered. The shop republishes in about two minutes. Photographs and details saved here are public, including those removed later, which stay in the repository history. Orders and enquiries are not available there.
+
+Use one panel as your main one. To bring online changes to this computer run `git pull`; products or store details already saved in the local panel (backend/data) take priority on this computer, and `npm run sync:trial` replaces the online catalogue with the local one.
